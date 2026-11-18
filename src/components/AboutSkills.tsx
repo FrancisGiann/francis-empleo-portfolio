@@ -18,7 +18,7 @@ export function AboutSkills() {
           title="A bit about me"
           arcadeTitle="Player profile"
         />
-        <div className="mt-5 max-w-2xl space-y-3 leading-relaxed text-muted-foreground">
+        <div className="mt-5 space-y-3 leading-relaxed text-muted-foreground">
           {profile.longBio.split(/\n{2,}/).map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
