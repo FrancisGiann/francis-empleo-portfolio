@@ -13,45 +13,10 @@ import {
 } from "@/components/ui/dialog";
 import { useKonami } from "@/hooks/use-konami";
 import { useTypewriter } from "@/hooks/use-typewriter";
-import {
-  isAndroidProject,
-  profile,
-  projects,
-  skillGroups,
-} from "@/data/projects";
+import { isAndroidProject, profile, projects, skillGroups } from "@/data/projects";
+import { contributionCount, githubContributionsQuery } from "@/lib/github-activity";
 import portrait from "@/assets/portrait.jpg";
 import pixelPortrait from "@/assets/pixel-portrait.jpg";
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
-}
-
-async function fetchLastYearContributionCount(signal: AbortSignal) {
-  const response = await fetch(
-    `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(profile.githubUsername)}?y=last&client=portfolio-stats`,
-    { signal },
-  );
-  if (!response.ok) throw new Error("GitHub activity is unavailable");
-
-  const payload: unknown = await response.json();
-  if (!isRecord(payload) || !Array.isArray(payload.contributions)) {
-    throw new Error("GitHub activity returned an invalid response");
-  }
-
-  return payload.contributions.reduce<number>((total, day) => {
-    if (
-      !isRecord(day) ||
-      typeof day.count !== "number" ||
-      !Number.isInteger(day.count) ||
-      day.count < 0 ||
-      typeof day.date !== "string" ||
-      !/^\d{4}-\d{2}-\d{2}$/.test(day.date)
-    ) {
-      throw new Error("GitHub activity returned an invalid contribution day");
-    }
-    return total + day.count;
-  }, 0);
-}
 
 export function Hero() {
   const artViewportRef = useRef<HTMLDivElement | null>(null);
@@ -59,12 +24,10 @@ export function Hero() {
   const { enabled: arcadeEnabled } = useKonami();
   const [bonusStageOpen, setBonusStageOpen] = useState(false);
   const [artVisible, setArtVisible] = useState(true);
-  const contributionQuery = useQuery({
-    queryKey: ["github-contribution-count", profile.githubUsername, "last"],
-    queryFn: ({ signal }) => fetchLastYearContributionCount(signal),
-    staleTime: 60 * 60 * 1000,
-    retry: 1,
-  });
+  const contributionQuery = useQuery(githubContributionsQuery(profile.githubUsername));
+  const contributionTotal = contributionQuery.data
+    ? contributionCount(contributionQuery.data)
+    : undefined;
   // User-provided portfolio total; its fourth website isn't identified in the project catalogue.
   const liveWebsiteCount = 4;
   const androidProjects = projects.filter(isAndroidProject);
@@ -266,9 +229,7 @@ export function Hero() {
         <div className="portfolio-hero-stats-grid">
           <article className="portfolio-hero-stat-card" aria-busy={contributionQuery.isLoading}>
             <p className="portfolio-hero-stat-value" aria-live="polite">
-              {contributionQuery.data === undefined
-                ? "—"
-                : contributionQuery.data.toLocaleString()}
+              {contributionTotal === undefined ? "—" : contributionTotal.toLocaleString()}
             </p>
             <p className="portfolio-hero-stat-label">GitHub contributions in the last year</p>
             <a href="#github-activity" className="portfolio-hero-stat-link">
