@@ -1,12 +1,26 @@
 import { Leaf, Mail } from "lucide-react";
 import { profile, projects } from "@/data/projects";
 import { useAmbientLeaves } from "@/components/AmbientLeaves";
+import { useKonami } from "@/hooks/use-konami";
 
 export function SiteFooter() {
   const { enabled: leavesEnabled, toggle: toggleLeaves } = useAmbientLeaves();
+  const { enabled: arcadeEnabled } = useKonami();
 
   return (
     <footer className="portfolio-footer border-t border-border">
+      {arcadeEnabled && (
+        <div className="arcade-credits-banner border-b border-primary/40 bg-card/70 py-4 font-pixel text-xs tracking-widest">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
+            <span className="text-primary font-bold">
+              CREDITS // DESIGNED &amp; DEVELOPED BY FRANCIS GIANN EMPLEO
+            </span>
+            <span className="text-accent animate-pulse">
+              INSERT COIN TO CONTINUE · 9... 8... 7...
+            </span>
+          </div>
+        </div>
+      )}
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-5 px-4 pt-8 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:flex-row sm:items-center sm:px-6">
         <div>
           <p className="font-pixel text-[10px] uppercase tracking-widest text-primary">

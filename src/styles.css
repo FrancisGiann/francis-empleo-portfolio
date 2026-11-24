@@ -549,7 +549,9 @@ html.retro .architecture-node h3 {
   font-size: 0.65rem;
   letter-spacing: 0;
   line-height: 1.4;
-  text-shadow: 1px 0 0 red, -1px 0 0 cyan !important;
+  text-shadow:
+    1px 0 0 red,
+    -1px 0 0 cyan !important;
 }
 
 @media (min-width: 48rem) {
@@ -737,8 +739,6 @@ html.retro .architecture-node h3 {
 
 /* ---- Normal Mode Polishes ---- */
 
-
-
 .project-showcase {
   --showcase-accent: #4f46e5;
   position: relative;
@@ -750,16 +750,29 @@ html.retro .architecture-node h3 {
   border-bottom: 1px solid var(--border);
   color: var(--foreground);
   background:
-    radial-gradient(ellipse at 77% 18%, color-mix(in srgb, var(--showcase-accent) 25%, transparent), transparent 44%),
-    linear-gradient(135deg, color-mix(in srgb, var(--showcase-accent) 12%, var(--card)), color-mix(in srgb, var(--showcase-accent) 20%, var(--background)));
+    radial-gradient(
+      ellipse at 77% 18%,
+      color-mix(in srgb, var(--showcase-accent) 25%, transparent),
+      transparent 44%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--showcase-accent) 12%, var(--card)),
+      color-mix(in srgb, var(--showcase-accent) 20%, var(--background))
+    );
 }
 
 .project-showcase::before {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background-image: linear-gradient(color-mix(in srgb, var(--foreground) 4%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--foreground) 4%, transparent) 1px, transparent 1px);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--foreground) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--foreground) 4%, transparent) 1px,
+      transparent 1px
+    );
   background-size: 24px 24px;
   content: "";
   mask-image: linear-gradient(90deg, transparent, #000 55%);
@@ -973,7 +986,7 @@ html.retro .architecture-node h3 {
 
 /* Portfolio world: warm paper, small pixel accents, and illustrated dusk. */
 .portfolio-shell {
-  --background: #f5efdF;
+  --background: #f5efdf;
   --foreground: #27243a;
   --card: #fffaf0;
   --card-foreground: #27243a;
@@ -1009,7 +1022,7 @@ html.retro .architecture-node h3 {
 
 .dark .portfolio-shell {
   --background: #1c1b2a;
-  --foreground: #f5efdF;
+  --foreground: #f5efdf;
   --card: #262436;
   --card-foreground: #f5efdf;
   --popover: #262436;
@@ -1080,7 +1093,9 @@ html.retro .architecture-node h3 {
   width: clamp(4.5rem, 9vw, 7rem);
   padding: 0.3rem;
   background: var(--portfolio-mint);
-  box-shadow: 0.38rem 0.38rem 0 #d39b4c, 0.68rem 0.68rem 0 #66538a;
+  box-shadow:
+    0.38rem 0.38rem 0 #d39b4c,
+    0.68rem 0.68rem 0 #66538a;
   image-rendering: pixelated;
 }
 
@@ -1130,7 +1145,9 @@ html.retro .architecture-node h3 {
   height: 0.65rem;
   flex: 0 0 auto;
   background: #d39b4c;
-  box-shadow: 0.35rem 0 #8bb792, -0.35rem 0 #8bb792;
+  box-shadow:
+    0.35rem 0 #8bb792,
+    -0.35rem 0 #8bb792;
 }
 
 .portfolio-hero-name {
@@ -1195,7 +1212,13 @@ html.retro .architecture-node h3 {
   left: max(1rem, calc((100vw - 72rem) / 2));
   width: 2.5rem;
   height: 4px;
-  background: linear-gradient(90deg, #d39b4c 0 25%, var(--portfolio-mint) 25% 50%, var(--portfolio-lilac) 50% 75%, var(--portfolio-sky) 75%);
+  background: linear-gradient(
+    90deg,
+    #d39b4c 0 25%,
+    var(--portfolio-mint) 25% 50%,
+    var(--portfolio-lilac) 50% 75%,
+    var(--portfolio-sky) 75%
+  );
   content: "";
 }
 
@@ -1277,7 +1300,9 @@ html.retro .architecture-node h3 {
     url("/pixel-art/portfolio-night.webp");
   background-repeat: no-repeat;
   background-size: cover;
-  background-position: center, center bottom;
+  background-position:
+    center,
+    center bottom;
 }
 
 .portfolio-footer > * {
@@ -1332,7 +1357,9 @@ html.retro .architecture-node h3 {
   }
 
   .portfolio-footer {
-    background-position: center, 58% bottom;
+    background-position:
+      center,
+      58% bottom;
   }
 }
 
@@ -1431,7 +1458,9 @@ html.retro .architecture-node h3 {
   padding: 0.32rem;
   border: 1px solid var(--portfolio-mint);
   background: var(--portfolio-paper);
-  box-shadow: 0.36rem 0.36rem 0 #d39b4c, 0.66rem 0.66rem 0 #66538a;
+  box-shadow:
+    0.36rem 0.36rem 0 #d39b4c,
+    0.66rem 0.66rem 0 #66538a;
 }
 
 .portfolio-hero-bio {
@@ -1607,8 +1636,14 @@ html.retro .architecture-node h3 {
 }
 
 @keyframes arcade-start-blink {
-  0%, 42% { opacity: 1; }
-  50%, 92% { opacity: 0.7; }
+  0%,
+  42% {
+    opacity: 1;
+  }
+  50%,
+  92% {
+    opacity: 0.7;
+  }
 }
 
 .arcade-bonus-link {
@@ -1656,9 +1691,18 @@ html.retro .architecture-node h3 {
 
 .arcade-mode .portfolio-project-card {
   clip-path: polygon(
-    0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px,
-    100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%,
-    8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px)
+    0 8px,
+    8px 8px,
+    8px 0,
+    calc(100% - 8px) 0,
+    calc(100% - 8px) 8px,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    8px calc(100% - 8px),
+    0 calc(100% - 8px)
   );
 }
 
@@ -1674,7 +1718,10 @@ html.retro .architecture-node h3 {
 .bonus-stage {
   border: 0;
   background-color: var(--background);
-  background-image: radial-gradient(color-mix(in srgb, var(--portfolio-lilac) 45%, transparent) 0.7px, transparent 0.7px);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--portfolio-lilac) 45%, transparent) 0.7px,
+    transparent 0.7px
+  );
   background-size: 18px 18px;
 }
 
@@ -1687,7 +1734,10 @@ html.retro .architecture-node h3 {
   border: 2px solid var(--portfolio-lilac);
   border-radius: 0;
   background-color: var(--background);
-  background-image: radial-gradient(color-mix(in srgb, var(--portfolio-lilac) 45%, transparent) 0.7px, transparent 0.7px);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--portfolio-lilac) 45%, transparent) 0.7px,
+    transparent 0.7px
+  );
   background-size: 18px 18px;
   box-shadow: 5px 5px 0 color-mix(in srgb, var(--portfolio-sky) 48%, transparent);
 }
@@ -1775,7 +1825,9 @@ html.retro .architecture-node h3 {
   }
 
   .portfolio-footer {
-    background-position: center, 58% bottom;
+    background-position:
+      center,
+      58% bottom;
   }
 }
 
@@ -1809,21 +1861,31 @@ html.retro .architecture-node h3 {
   }
 }
 
-
-
-
 /* The illustrated world is the default. The grid belongs to the arcade. */
-.arcade-mode-copy {
+.arcade-mode-copy,
+.arcade-mode-only {
   display: none;
 }
 
 html.arcade-mode .normal-mode-copy,
 html.arcade-mode .normal-mode-only {
-  display: none;
+  display: none !important;
 }
 
 html.arcade-mode .arcade-mode-copy {
   display: revert;
+}
+
+html.arcade-mode .arcade-mode-only {
+  display: block;
+}
+
+html.arcade-mode .arcade-mode-only.inline-flex {
+  display: inline-flex;
+}
+
+html.arcade-mode .arcade-mode-only.flex {
+  display: flex;
 }
 
 .portfolio-hero::after {
@@ -1908,39 +1970,214 @@ html:not(.dark, .arcade-mode) .portfolio-hero-lanterns {
 }
 
 .hero-art-island-1 {
-  --sprite-x: 59%; --sprite-y: 18.6%; --sprite-width: 14.7%; --sprite-height: 17.5%;
+  --sprite-x: 59%;
+  --sprite-y: 18.6%;
+  --sprite-width: 14.7%;
+  --sprite-height: 17.5%;
   --sprite-origin: 50% 80%;
-  --sprite-drift-x: 8px; --sprite-drift-y: -20px;
+  --sprite-drift-x: 8px;
+  --sprite-drift-y: -20px;
   --sprite-animation: hero-island-float 7.4s ease-in-out -1.8s infinite alternate;
-  --sprite-mask: polygon(27% 5%, 34% 1%, 41% 4%, 45% 10%, 52% 12%, 58% 15%, 64% 14%, 70% 18%, 78% 18%, 83% 21%, 90% 23%, 96% 28%, 100% 34%, 98% 39%, 100% 43%, 96% 48%, 91% 51%, 88% 57%, 83% 60%, 81% 66%, 76% 70%, 73% 77%, 69% 83%, 65% 91%, 60% 97%, 54% 99%, 49% 97%, 44% 100%, 39% 95%, 35% 87%, 31% 80%, 27% 76%, 22% 71%, 18% 65%, 14% 60%, 10% 56%, 6% 51%, 2% 48%, 0 43%, 4% 38%, 11% 35%, 16% 30%, 18% 25%, 23% 21%, 25% 16%);
+  --sprite-mask: polygon(
+    27% 5%,
+    34% 1%,
+    41% 4%,
+    45% 10%,
+    52% 12%,
+    58% 15%,
+    64% 14%,
+    70% 18%,
+    78% 18%,
+    83% 21%,
+    90% 23%,
+    96% 28%,
+    100% 34%,
+    98% 39%,
+    100% 43%,
+    96% 48%,
+    91% 51%,
+    88% 57%,
+    83% 60%,
+    81% 66%,
+    76% 70%,
+    73% 77%,
+    69% 83%,
+    65% 91%,
+    60% 97%,
+    54% 99%,
+    49% 97%,
+    44% 100%,
+    39% 95%,
+    35% 87%,
+    31% 80%,
+    27% 76%,
+    22% 71%,
+    18% 65%,
+    14% 60%,
+    10% 56%,
+    6% 51%,
+    2% 48%,
+    0 43%,
+    4% 38%,
+    11% 35%,
+    16% 30%,
+    18% 25%,
+    23% 21%,
+    25% 16%
+  );
 }
 
 .hero-art-island-2 {
-  --sprite-x: 53.8%; --sprite-y: 32.8%; --sprite-width: 6.3%; --sprite-height: 7.2%;
+  --sprite-x: 53.8%;
+  --sprite-y: 32.8%;
+  --sprite-width: 6.3%;
+  --sprite-height: 7.2%;
   --sprite-origin: 50% 78%;
-  --sprite-drift-x: -6px; --sprite-drift-y: -18px;
+  --sprite-drift-x: -6px;
+  --sprite-drift-y: -18px;
   --sprite-animation: hero-island-float 6.2s ease-in-out -3.5s infinite alternate;
-  --sprite-mask: polygon(23% 15%, 31% 8%, 40% 8%, 45% 2%, 51% 7%, 58% 3%, 65% 8%, 68% 16%, 77% 18%, 84% 25%, 95% 31%, 100% 39%, 94% 46%, 86% 48%, 81% 57%, 77% 68%, 69% 77%, 65% 92%, 57% 100%, 48% 95%, 43% 86%, 38% 80%, 32% 76%, 28% 68%, 20% 64%, 15% 58%, 8% 55%, 0 49%, 6% 39%, 9% 32%, 17% 26%);
+  --sprite-mask: polygon(
+    23% 15%,
+    31% 8%,
+    40% 8%,
+    45% 2%,
+    51% 7%,
+    58% 3%,
+    65% 8%,
+    68% 16%,
+    77% 18%,
+    84% 25%,
+    95% 31%,
+    100% 39%,
+    94% 46%,
+    86% 48%,
+    81% 57%,
+    77% 68%,
+    69% 77%,
+    65% 92%,
+    57% 100%,
+    48% 95%,
+    43% 86%,
+    38% 80%,
+    32% 76%,
+    28% 68%,
+    20% 64%,
+    15% 58%,
+    8% 55%,
+    0 49%,
+    6% 39%,
+    9% 32%,
+    17% 26%
+  );
 }
 
 .hero-art-island-3 {
-  --sprite-x: 47.1%; --sprite-y: 44.1%; --sprite-width: 11%; --sprite-height: 15.2%;
+  --sprite-x: 47.1%;
+  --sprite-y: 44.1%;
+  --sprite-width: 11%;
+  --sprite-height: 15.2%;
   --sprite-origin: 50% 76%;
-  --sprite-drift-x: 12px; --sprite-drift-y: -34px;
+  --sprite-drift-x: 12px;
+  --sprite-drift-y: -34px;
   --sprite-animation: hero-island-float 8.3s ease-in-out -5s infinite alternate;
-  --sprite-mask: polygon(36% 3%, 42% 1%, 47% 7%, 51% 12%, 55% 9%, 59% 15%, 65% 14%, 70% 20%, 77% 19%, 83% 24%, 89% 27%, 96% 31%, 100% 38%, 97% 45%, 92% 48%, 89% 54%, 84% 60%, 81% 67%, 77% 72%, 73% 80%, 69% 87%, 63% 92%, 58% 100%, 51% 98%, 45% 96%, 39% 94%, 36% 86%, 31% 80%, 27% 76%, 22% 71%, 18% 64%, 13% 58%, 8% 53%, 3% 49%, 0 44%, 5% 39%, 11% 35%, 17% 29%, 22% 24%, 27% 18%, 32% 12%);
+  --sprite-mask: polygon(
+    36% 3%,
+    42% 1%,
+    47% 7%,
+    51% 12%,
+    55% 9%,
+    59% 15%,
+    65% 14%,
+    70% 20%,
+    77% 19%,
+    83% 24%,
+    89% 27%,
+    96% 31%,
+    100% 38%,
+    97% 45%,
+    92% 48%,
+    89% 54%,
+    84% 60%,
+    81% 67%,
+    77% 72%,
+    73% 80%,
+    69% 87%,
+    63% 92%,
+    58% 100%,
+    51% 98%,
+    45% 96%,
+    39% 94%,
+    36% 86%,
+    31% 80%,
+    27% 76%,
+    22% 71%,
+    18% 64%,
+    13% 58%,
+    8% 53%,
+    3% 49%,
+    0 44%,
+    5% 39%,
+    11% 35%,
+    17% 29%,
+    22% 24%,
+    27% 18%,
+    32% 12%
+  );
 }
 
 .hero-art-island-4 {
-  --sprite-x: 47.2%; --sprite-y: 82.1%; --sprite-width: 6.8%; --sprite-height: 9.1%;
+  --sprite-x: 47.2%;
+  --sprite-y: 82.1%;
+  --sprite-width: 6.8%;
+  --sprite-height: 9.1%;
   --sprite-origin: 50% 75%;
-  --sprite-drift-x: -8px; --sprite-drift-y: -23px;
+  --sprite-drift-x: -8px;
+  --sprite-drift-y: -23px;
   --sprite-animation: hero-island-float 6.8s ease-in-out -2.6s infinite alternate;
-  --sprite-mask: polygon(31% 12%, 37% 4%, 45% 5%, 50% 0, 57% 5%, 63% 5%, 69% 10%, 76% 13%, 82% 18%, 90% 21%, 96% 28%, 100% 36%, 97% 44%, 91% 48%, 87% 56%, 82% 63%, 77% 71%, 71% 77%, 68% 85%, 62% 92%, 56% 100%, 48% 96%, 42% 89%, 37% 81%, 32% 76%, 26% 71%, 22% 64%, 16% 61%, 11% 55%, 6% 50%, 0 46%, 4% 37%, 10% 31%, 17% 27%, 22% 20%);
+  --sprite-mask: polygon(
+    31% 12%,
+    37% 4%,
+    45% 5%,
+    50% 0,
+    57% 5%,
+    63% 5%,
+    69% 10%,
+    76% 13%,
+    82% 18%,
+    90% 21%,
+    96% 28%,
+    100% 36%,
+    97% 44%,
+    91% 48%,
+    87% 56%,
+    82% 63%,
+    77% 71%,
+    71% 77%,
+    68% 85%,
+    62% 92%,
+    56% 100%,
+    48% 96%,
+    42% 89%,
+    37% 81%,
+    32% 76%,
+    26% 71%,
+    22% 64%,
+    16% 61%,
+    11% 55%,
+    6% 50%,
+    0 46%,
+    4% 37%,
+    10% 31%,
+    17% 27%,
+    22% 20%
+  );
 }
 
 .hero-art-canopy {
-  --sprite-x: 80%; --sprite-y: 17%; --sprite-width: 20%; --sprite-height: 34%;
+  --sprite-x: 80%;
+  --sprite-y: 17%;
+  --sprite-width: 20%;
+  --sprite-height: 34%;
   --sprite-mask: none;
   --sprite-animation: none;
   clip-path: none;
@@ -1980,36 +2217,85 @@ html:not(.dark, .arcade-mode) .portfolio-hero-lanterns {
   width: 2.8%;
   height: 3.6%;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgb(255 222 142 / 0.78) 0 13%, rgb(255 157 61 / 0.38) 40%, transparent 74%);
+  background: radial-gradient(
+    ellipse,
+    rgb(255 222 142 / 0.78) 0 13%,
+    rgb(255 157 61 / 0.38) 40%,
+    transparent 74%
+  );
   opacity: 0.5;
   transform: translate(-50%, -50%);
   animation: hero-lantern-glow var(--lantern-duration) ease-in-out var(--lantern-delay) infinite;
 }
 
-.portfolio-hero-lantern-1 { --lantern-x: 73.2%; --lantern-y: 54.9%; --lantern-duration: 4.1s; --lantern-delay: -0.7s; }
-.portfolio-hero-lantern-2 { --lantern-x: 81.2%; --lantern-y: 55%; --lantern-duration: 4.8s; --lantern-delay: -1.6s; }
-.portfolio-hero-lantern-3 { --lantern-x: 88.5%; --lantern-y: 55.3%; --lantern-duration: 3.7s; --lantern-delay: -1.1s; }
-.portfolio-hero-lantern-4 { --lantern-x: 86.5%; --lantern-y: 25.8%; --lantern-duration: 5.2s; --lantern-delay: -2s; }
+.portfolio-hero-lantern-1 {
+  --lantern-x: 73.2%;
+  --lantern-y: 54.9%;
+  --lantern-duration: 4.1s;
+  --lantern-delay: -0.7s;
+}
+.portfolio-hero-lantern-2 {
+  --lantern-x: 81.2%;
+  --lantern-y: 55%;
+  --lantern-duration: 4.8s;
+  --lantern-delay: -1.6s;
+}
+.portfolio-hero-lantern-3 {
+  --lantern-x: 88.5%;
+  --lantern-y: 55.3%;
+  --lantern-duration: 3.7s;
+  --lantern-delay: -1.1s;
+}
+.portfolio-hero-lantern-4 {
+  --lantern-x: 86.5%;
+  --lantern-y: 25.8%;
+  --lantern-duration: 5.2s;
+  --lantern-delay: -2s;
+}
 
 @keyframes hero-island-float {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(var(--sprite-drift-x), var(--sprite-drift-y), 0); }
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--sprite-drift-x), var(--sprite-drift-y), 0);
+  }
 }
 
 @keyframes hero-canopy-interior {
-  from { transform: translate(calc(0% - var(--sprite-x)), calc(0% - var(--sprite-y))) skewX(-0.35deg); }
-  to { transform: translate(calc(0% - var(--sprite-x)), calc(0% - var(--sprite-y))) skewX(0.35deg); }
+  from {
+    transform: translate(calc(0% - var(--sprite-x)), calc(0% - var(--sprite-y))) skewX(-0.35deg);
+  }
+  to {
+    transform: translate(calc(0% - var(--sprite-x)), calc(0% - var(--sprite-y))) skewX(0.35deg);
+  }
 }
 
 @keyframes hero-lantern-glow {
-  0% { opacity: 0.2; }
-  17% { opacity: 0.94; }
-  33% { opacity: 0.64; }
-  51% { opacity: 0.32; }
-  67% { opacity: 0.88; }
-  83% { opacity: 0.48; }
-  100% { opacity: 0.76; }
-  100% { opacity: 0.54; }
+  0% {
+    opacity: 0.2;
+  }
+  17% {
+    opacity: 0.94;
+  }
+  33% {
+    opacity: 0.64;
+  }
+  51% {
+    opacity: 0.32;
+  }
+  67% {
+    opacity: 0.88;
+  }
+  83% {
+    opacity: 0.48;
+  }
+  100% {
+    opacity: 0.76;
+  }
+  100% {
+    opacity: 0.54;
+  }
 }
 
 .portfolio-hero[data-scene-visible="false"]::after,
@@ -2029,8 +2315,19 @@ html:not(.dark, .arcade-mode) .portfolio-hero-lanterns {
 
 html:not(.arcade-mode) .portfolio-hero-scrim {
   background-image:
-    linear-gradient(90deg, var(--hero-wash) 0%, color-mix(in srgb, var(--hero-wash) 96%, transparent) 34%, color-mix(in srgb, var(--hero-wash) 82%, transparent) 52%, color-mix(in srgb, var(--hero-wash) 18%, transparent) 78%, transparent 100%),
-    linear-gradient(0deg, var(--background) 0%, color-mix(in srgb, var(--background) 0%, transparent) 25%);
+    linear-gradient(
+      90deg,
+      var(--hero-wash) 0%,
+      color-mix(in srgb, var(--hero-wash) 96%, transparent) 34%,
+      color-mix(in srgb, var(--hero-wash) 82%, transparent) 52%,
+      color-mix(in srgb, var(--hero-wash) 18%, transparent) 78%,
+      transparent 100%
+    ),
+    linear-gradient(
+      0deg,
+      var(--background) 0%,
+      color-mix(in srgb, var(--background) 0%, transparent) 25%
+    );
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center, center;
@@ -2038,13 +2335,28 @@ html:not(.arcade-mode) .portfolio-hero-scrim {
 
 html.dark:not(.arcade-mode) .portfolio-hero-scrim {
   background-image:
-    linear-gradient(90deg, var(--hero-wash) 0%, color-mix(in srgb, var(--hero-wash) 97%, transparent) 32%, color-mix(in srgb, var(--hero-wash) 80%, transparent) 50%, color-mix(in srgb, var(--hero-wash) 14%, transparent) 77%, transparent 100%),
-    linear-gradient(0deg, var(--background) 0%, color-mix(in srgb, var(--background) 0%, transparent) 25%);
+    linear-gradient(
+      90deg,
+      var(--hero-wash) 0%,
+      color-mix(in srgb, var(--hero-wash) 97%, transparent) 32%,
+      color-mix(in srgb, var(--hero-wash) 80%, transparent) 50%,
+      color-mix(in srgb, var(--hero-wash) 14%, transparent) 77%,
+      transparent 100%
+    ),
+    linear-gradient(
+      0deg,
+      var(--background) 0%,
+      color-mix(in srgb, var(--background) 0%, transparent) 25%
+    );
 }
 
 @keyframes portfolio-hero-art-pan {
-  from { transform: translate3d(0.35%, -0.25%, 0) scale(1.065); }
-  to { transform: translate3d(0, 0, 0) scale(1); }
+  from {
+    transform: translate3d(0.35%, -0.25%, 0) scale(1.065);
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 @media (max-width: 40rem) {
@@ -2052,15 +2364,36 @@ html.dark:not(.arcade-mode) .portfolio-hero-scrim {
     --hero-art-y: 50%;
   }
 
-  .hero-art-island-1 { --sprite-drift-x: 5px; --sprite-drift-y: -13px; }
-  .hero-art-island-2 { --sprite-drift-x: -4px; --sprite-drift-y: -12px; }
-  .hero-art-island-3 { --sprite-drift-x: 7px; --sprite-drift-y: -20px; }
-  .hero-art-island-4 { --sprite-drift-x: -4px; --sprite-drift-y: -15px; }
+  .hero-art-island-1 {
+    --sprite-drift-x: 5px;
+    --sprite-drift-y: -13px;
+  }
+  .hero-art-island-2 {
+    --sprite-drift-x: -4px;
+    --sprite-drift-y: -12px;
+  }
+  .hero-art-island-3 {
+    --sprite-drift-x: 7px;
+    --sprite-drift-y: -20px;
+  }
+  .hero-art-island-4 {
+    --sprite-drift-x: -4px;
+    --sprite-drift-y: -15px;
+  }
 
   html:not(.arcade-mode) .portfolio-hero-scrim {
     background-image:
-      linear-gradient(90deg, var(--hero-wash) 0%, color-mix(in srgb, var(--hero-wash) 92%, transparent) 52%, color-mix(in srgb, var(--hero-wash) 40%, transparent) 100%),
-      linear-gradient(0deg, var(--background) 0%, color-mix(in srgb, var(--background) 0%, transparent) 30%);
+      linear-gradient(
+        90deg,
+        var(--hero-wash) 0%,
+        color-mix(in srgb, var(--hero-wash) 92%, transparent) 52%,
+        color-mix(in srgb, var(--hero-wash) 40%, transparent) 100%
+      ),
+      linear-gradient(
+        0deg,
+        var(--background) 0%,
+        color-mix(in srgb, var(--background) 0%, transparent) 30%
+      );
   }
 
   html:not(.dark, .arcade-mode) .portfolio-hero-scrim {
@@ -2072,7 +2405,11 @@ html.dark:not(.arcade-mode) .portfolio-hero-scrim {
         color-mix(in srgb, var(--hero-wash) 46%, transparent) 78%,
         color-mix(in srgb, var(--hero-wash) 18%, transparent) 100%
       ),
-      linear-gradient(0deg, var(--background) 0%, color-mix(in srgb, var(--background) 0%, transparent) 30%);
+      linear-gradient(
+        0deg,
+        var(--background) 0%,
+        color-mix(in srgb, var(--background) 0%, transparent) 30%
+      );
   }
 }
 
@@ -2081,8 +2418,14 @@ html.arcade-mode .portfolio-hero-art-viewport {
 }
 
 @keyframes portfolio-fireflies {
-  from { opacity: 0.38; transform: translate(0, 5px); }
-  to { opacity: 1; transform: translate(9px, -10px); }
+  from {
+    opacity: 0.38;
+    transform: translate(0, 5px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(9px, -10px);
+  }
 }
 
 .ambient-leaves {
@@ -2100,24 +2443,109 @@ html.arcade-mode .portfolio-hero-art-viewport {
   width: 11px;
   height: 11px;
   background: var(--leaf-color);
-  clip-path: polygon(46% 0, 70% 19%, 100% 31%, 78% 53%, 64% 60%, 57% 100%, 44% 100%, 39% 64%, 18% 56%, 0 33%, 30% 24%);
+  clip-path: polygon(
+    46% 0,
+    70% 19%,
+    100% 31%,
+    78% 53%,
+    64% 60%,
+    57% 100%,
+    44% 100%,
+    39% 64%,
+    18% 56%,
+    0 33%,
+    30% 24%
+  );
   opacity: 0;
   animation: ambient-leaf-fall var(--leaf-duration) linear var(--leaf-delay) infinite;
 }
 
-.ambient-leaf-1 { --leaf-left: 7%; --leaf-color: #d39b4c; --leaf-drift: 8vw; --leaf-spin: 190deg; --leaf-duration: 19s; --leaf-delay: -13s; --leaf-opacity: 0.34; }
-.ambient-leaf-2 { --leaf-left: 22%; --leaf-color: #e98b76; --leaf-drift: -7vw; --leaf-spin: -165deg; --leaf-duration: 24s; --leaf-delay: -4s; --leaf-opacity: 0.3; }
-.ambient-leaf-3 { --leaf-left: 38%; --leaf-color: #9fd3ad; --leaf-drift: 10vw; --leaf-spin: 230deg; --leaf-duration: 20s; --leaf-delay: -16s; --leaf-opacity: 0.32; }
-.ambient-leaf-4 { --leaf-left: 53%; --leaf-color: #d39b4c; --leaf-drift: -8vw; --leaf-spin: 170deg; --leaf-duration: 27s; --leaf-delay: -10s; --leaf-opacity: 0.28; }
-.ambient-leaf-5 { --leaf-left: 68%; --leaf-color: #e98b76; --leaf-drift: 7vw; --leaf-spin: -210deg; --leaf-duration: 22s; --leaf-delay: -8s; --leaf-opacity: 0.32; }
-.ambient-leaf-6 { --leaf-left: 81%; --leaf-color: #9fd3ad; --leaf-drift: -9vw; --leaf-spin: 205deg; --leaf-duration: 25s; --leaf-delay: -17s; --leaf-opacity: 0.3; }
-.ambient-leaf-7 { --leaf-left: 93%; --leaf-color: #c6b0eb; --leaf-drift: -6vw; --leaf-spin: -240deg; --leaf-duration: 23s; --leaf-delay: -3s; --leaf-opacity: 0.32; }
-.ambient-leaf-8 { --leaf-left: 47%; --leaf-color: #d39b4c; --leaf-drift: 6vw; --leaf-spin: 270deg; --leaf-duration: 21s; --leaf-delay: -12s; --leaf-opacity: 0.29; }
+.ambient-leaf-1 {
+  --leaf-left: 7%;
+  --leaf-color: #d39b4c;
+  --leaf-drift: 8vw;
+  --leaf-spin: 190deg;
+  --leaf-duration: 19s;
+  --leaf-delay: -13s;
+  --leaf-opacity: 0.34;
+}
+.ambient-leaf-2 {
+  --leaf-left: 22%;
+  --leaf-color: #e98b76;
+  --leaf-drift: -7vw;
+  --leaf-spin: -165deg;
+  --leaf-duration: 24s;
+  --leaf-delay: -4s;
+  --leaf-opacity: 0.3;
+}
+.ambient-leaf-3 {
+  --leaf-left: 38%;
+  --leaf-color: #9fd3ad;
+  --leaf-drift: 10vw;
+  --leaf-spin: 230deg;
+  --leaf-duration: 20s;
+  --leaf-delay: -16s;
+  --leaf-opacity: 0.32;
+}
+.ambient-leaf-4 {
+  --leaf-left: 53%;
+  --leaf-color: #d39b4c;
+  --leaf-drift: -8vw;
+  --leaf-spin: 170deg;
+  --leaf-duration: 27s;
+  --leaf-delay: -10s;
+  --leaf-opacity: 0.28;
+}
+.ambient-leaf-5 {
+  --leaf-left: 68%;
+  --leaf-color: #e98b76;
+  --leaf-drift: 7vw;
+  --leaf-spin: -210deg;
+  --leaf-duration: 22s;
+  --leaf-delay: -8s;
+  --leaf-opacity: 0.32;
+}
+.ambient-leaf-6 {
+  --leaf-left: 81%;
+  --leaf-color: #9fd3ad;
+  --leaf-drift: -9vw;
+  --leaf-spin: 205deg;
+  --leaf-duration: 25s;
+  --leaf-delay: -17s;
+  --leaf-opacity: 0.3;
+}
+.ambient-leaf-7 {
+  --leaf-left: 93%;
+  --leaf-color: #c6b0eb;
+  --leaf-drift: -6vw;
+  --leaf-spin: -240deg;
+  --leaf-duration: 23s;
+  --leaf-delay: -3s;
+  --leaf-opacity: 0.32;
+}
+.ambient-leaf-8 {
+  --leaf-left: 47%;
+  --leaf-color: #d39b4c;
+  --leaf-drift: 6vw;
+  --leaf-spin: 270deg;
+  --leaf-duration: 21s;
+  --leaf-delay: -12s;
+  --leaf-opacity: 0.29;
+}
 
 @keyframes ambient-leaf-fall {
-  0% { opacity: 0; transform: translate3d(0, -10vh, 0) rotate(0deg); }
-  9%, 86% { opacity: var(--leaf-opacity); }
-  100% { opacity: 0; transform: translate3d(var(--leaf-drift), 112vh, 0) rotate(var(--leaf-spin)); }
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  9%,
+  86% {
+    opacity: var(--leaf-opacity);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--leaf-drift), 112vh, 0) rotate(var(--leaf-spin));
+  }
 }
 
 html.ambient-leaves-paused .ambient-leaves {
@@ -2197,11 +2625,24 @@ html.arcade-mode .portfolio-hero-scrim {
   background-image:
     linear-gradient(#a789ff26 1px, transparent 1px),
     linear-gradient(90deg, #a789ff26 1px, transparent 1px),
-    linear-gradient(90deg, #100d27f7 0%, #100d27eb 36%, #100d27bd 56%, #100d2748 77%, #100d2708 100%),
+    linear-gradient(
+      90deg,
+      #100d27f7 0%,
+      #100d27eb 36%,
+      #100d27bd 56%,
+      #100d2748 77%,
+      #100d2708 100%
+    ),
     linear-gradient(0deg, #101027 0%, #10102700 28%),
     radial-gradient(ellipse at 85% 21%, #a3398c6b, transparent 58%),
     radial-gradient(ellipse at 30% 0%, #4a418c99, transparent 55%);
-  background-size: 35px 35px, 35px 35px, cover, cover, cover, cover;
+  background-size:
+    35px 35px,
+    35px 35px,
+    cover,
+    cover,
+    cover,
+    cover;
   background-position: center, center, center, center, center, center;
 }
 
@@ -2214,7 +2655,13 @@ html.arcade-mode .portfolio-hero-scrim {
       linear-gradient(0deg, #101027 0%, #10102700 25%),
       radial-gradient(ellipse at 80% 22%, #a3398c6b, transparent 58%),
       radial-gradient(ellipse at 28% 0%, #4a418c99, transparent 55%);
-    background-size: 35px 35px, 35px 35px, cover, cover, cover, cover;
+    background-size:
+      35px 35px,
+      35px 35px,
+      cover,
+      cover,
+      cover,
+      cover;
     background-position: center, center, center, center, center, center;
   }
 }
@@ -2346,13 +2793,23 @@ html.arcade-mode .portfolio-hero::after {
 }
 
 @keyframes arcade-menu-enter {
-  from { opacity: 0; clip-path: inset(0 0 100% 0); }
-  to { opacity: 1; clip-path: inset(0 0 0 0); }
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 @keyframes arcade-avatar-bob {
-  from { transform: translateY(0); }
-  to { transform: translateY(-4px); }
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-4px);
+  }
 }
 
 html.arcade-mode .portfolio-player-bar {
@@ -2361,13 +2818,21 @@ html.arcade-mode .portfolio-player-bar {
 }
 
 @keyframes arcade-profile-float {
-  from { transform: translateY(0); }
-  to { transform: translateY(-7px); }
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-7px);
+  }
 }
 
 @keyframes arcade-stat-fill {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 html.arcade-mode .portfolio-hero-name,
@@ -2382,7 +2847,9 @@ html.arcade-mode .portfolio-hero-name {
   color: #fff2dc;
   font-size: clamp(2.25rem, 6vw, 4.6rem);
   max-width: 15ch;
-  text-shadow: 3px 4px #a264ec, 6px 7px #6641a069;
+  text-shadow:
+    3px 4px #a264ec,
+    6px 7px #6641a069;
 }
 
 html.arcade-mode .arcade-game-menu .portfolio-hero-name {
@@ -2390,9 +2857,15 @@ html.arcade-mode .arcade-game-menu .portfolio-hero-name {
   font-size: clamp(1rem, 5.2cqw, 2.4rem);
 }
 
-html.arcade-mode .portfolio-project-grid > :nth-child(3n + 1) { --card-accent: #b99bff; }
-html.arcade-mode .portfolio-project-grid > :nth-child(3n + 2) { --card-accent: #73e6f4; }
-html.arcade-mode .portfolio-project-grid > :nth-child(3n) { --card-accent: #ff8ebf; }
+html.arcade-mode .portfolio-project-grid > :nth-child(3n + 1) {
+  --card-accent: #b99bff;
+}
+html.arcade-mode .portfolio-project-grid > :nth-child(3n + 2) {
+  --card-accent: #73e6f4;
+}
+html.arcade-mode .portfolio-project-grid > :nth-child(3n) {
+  --card-accent: #ff8ebf;
+}
 
 html.arcade-mode .portfolio-project-card {
   border: 2px solid var(--card-accent);
@@ -2402,9 +2875,15 @@ html.arcade-mode .portfolio-project-card:hover {
   box-shadow: inset 0 0 1.7rem color-mix(in srgb, var(--card-accent) 25%, transparent);
 }
 
-html.arcade-mode .portfolio-about h2 { color: var(--portfolio-mint); }
-html.arcade-mode .portfolio-now h2 { color: var(--portfolio-sky); }
-html.arcade-mode .portfolio-contact h2 { color: #f6d380; }
+html.arcade-mode .portfolio-about h2 {
+  color: var(--portfolio-mint);
+}
+html.arcade-mode .portfolio-now h2 {
+  color: var(--portfolio-sky);
+}
+html.arcade-mode .portfolio-contact h2 {
+  color: #f6d380;
+}
 
 html.arcade-mode .portfolio-skill-group .tech-tag:hover {
   background: var(--portfolio-mint);
@@ -2652,7 +3131,10 @@ html.arcade-mode .portfolio-hero-stat-card:last-child {
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
-  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
 }
 
 .portfolio-project-filter[aria-current="page"] {
@@ -2790,5 +3272,409 @@ html:not(.arcade-mode) .tech-tag {
   html:not(.arcade-mode) .portfolio-skill-grid-item:nth-child(n + 3) {
     border-top: 1px solid var(--border);
   }
+}
+
+/* ==========================================================================
+   ARCADE MODE LAYOUT OVERHAUL: RPG ROOMS, STAGE SELECT, CHARACTER SHEET
+   ========================================================================== */
+
+/* 1. Full-Screen / Snap Sections ("Rooms/Screens") */
+html.arcade-mode {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+
+html.arcade-mode .portfolio-hero,
+html.arcade-mode .portfolio-module {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+}
+
+html.arcade-mode .portfolio-module {
+  border-top: 1px dashed color-mix(in srgb, var(--portfolio-lilac) 30%, transparent);
+}
+
+html.arcade-mode .portfolio-module:first-of-type {
+  border-top: none;
+}
+
+/* Room decorative badges */
+html.arcade-mode .arcade-room-badge {
+  display: block !important;
+  width: fit-content;
+  position: relative;
+  z-index: 10;
+}
+
+html.arcade-mode .arcade-room-badge > div {
+  background: color-mix(in srgb, #181534 94%, transparent);
+  border-color: color-mix(in srgb, var(--portfolio-lilac) 70%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--portfolio-lilac) 25%, transparent);
+}
+
+/* 2. Projects: Horizontal "Stage Select" Carousel */
+html.arcade-mode .arcade-stage-select-wrapper {
+  width: 100%;
+}
+
+html.arcade-mode .arcade-stage-hud {
+  background: color-mix(in srgb, #181534 85%, transparent);
+  border-color: color-mix(in srgb, var(--portfolio-lilac) 60%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--portfolio-lilac) 18%, transparent);
+}
+
+html.arcade-mode .arcade-stage-track {
+  scrollbar-width: thin;
+  scrollbar-color: var(--portfolio-lilac) transparent;
+  scroll-padding: 0 1rem;
+}
+
+html.arcade-mode .arcade-stage-track::-webkit-scrollbar {
+  height: 6px;
+}
+
+html.arcade-mode .arcade-stage-track::-webkit-scrollbar-track {
+  background: color-mix(in srgb, #101027 80%, transparent);
+}
+
+html.arcade-mode .arcade-stage-track::-webkit-scrollbar-thumb {
+  background: var(--portfolio-lilac);
+  border-radius: 0;
+}
+
+html.arcade-mode .arcade-stage-card {
+  scroll-snap-stop: normal;
+}
+
+html.arcade-mode .arcade-stage-card .portfolio-project-card {
+  border: 2px solid color-mix(in srgb, var(--portfolio-lilac) 75%, transparent);
+  background: color-mix(in srgb, #181534 96%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--portfolio-lilac) 16%, transparent);
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+html.arcade-mode .arcade-stage-card .portfolio-project-card:hover {
+  border-color: var(--portfolio-mint);
+  box-shadow: 0 0 25px color-mix(in srgb, var(--portfolio-mint) 35%, transparent);
+  transform: translateY(-4px);
+}
+
+html.arcade-mode .arcade-stage-card-header {
+  background: color-mix(in srgb, var(--portfolio-lilac) 15%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--portfolio-lilac) 35%, transparent);
+}
+
+html.arcade-mode .arcade-stage-dots button[aria-selected="true"] {
+  background-color: var(--portfolio-mint);
+  box-shadow: 0 0 10px var(--portfolio-mint);
+}
+
+/* 3. About & Skills: RPG Character Sheet Layout */
+html.arcade-mode .arcade-character-sheet-wrapper {
+  width: 100%;
+}
+
+html.arcade-mode .arcade-status-card {
+  border: 2px solid color-mix(in srgb, var(--portfolio-lilac) 60%, transparent);
+  background: color-mix(in srgb, #181534 94%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--portfolio-lilac) 18%, transparent);
+}
+
+html.arcade-mode .arcade-inventory-card {
+  border: 2px solid color-mix(in srgb, var(--portfolio-mint) 60%, transparent);
+  background: color-mix(in srgb, #181534 94%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--portfolio-mint) 18%, transparent);
+}
+
+html.arcade-mode .arcade-item-slot {
+  border: 1px solid color-mix(in srgb, var(--border) 90%, transparent);
+  background: color-mix(in srgb, #100e26 90%, transparent);
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+html.arcade-mode .arcade-item-slot:hover {
+  border-color: var(--portfolio-mint);
+  background: color-mix(in srgb, var(--portfolio-mint) 12%, #100e26);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--portfolio-mint) 30%, transparent);
+  transform: translateY(-2px);
+}
+
+/* 4. Now Section: Side Quest Board / Quest Log */
+html.arcade-mode .arcade-quest-board {
+  border: 2px solid color-mix(in srgb, var(--portfolio-sky) 70%, transparent);
+  background: color-mix(in srgb, #181534 95%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--portfolio-sky) 18%, transparent);
+}
+
+html.arcade-mode .arcade-quest-entry {
+  border: 1px solid color-mix(in srgb, var(--border) 90%, transparent);
+  background: color-mix(in srgb, #100d27 85%, transparent);
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+html.arcade-mode .arcade-quest-entry:hover {
+  border-color: var(--portfolio-sky);
+  background: color-mix(in srgb, var(--portfolio-sky) 8%, #100d27);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--portfolio-sky) 20%, transparent);
+}
+
+/* 5. GitHub Activity: EXP Log / Terminal Frame */
+html.arcade-mode .arcade-terminal-frame {
+  border: 2px solid color-mix(in srgb, var(--portfolio-mint) 75%, transparent);
+  background: color-mix(in srgb, #110e28 96%, transparent);
+  box-shadow: 0 0 25px color-mix(in srgb, var(--portfolio-mint) 22%, transparent);
+}
+
+html.arcade-mode .arcade-terminal-frame .portfolio-activity-calendar {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  clip-path: none;
+}
+
+/* 6. Contact Section: Save Station / Terminal Transmitter */
+html.arcade-mode .portfolio-contact-form {
+  border: 2px solid #f6d380;
+  background: color-mix(in srgb, #181534 96%, transparent);
+  box-shadow: 0 0 24px rgba(246, 211, 128, 0.2);
+}
+
+html.arcade-mode .portfolio-contact-form input,
+html.arcade-mode .portfolio-contact-form textarea {
+  border-color: color-mix(in srgb, #f6d380 50%, var(--border));
+  background: color-mix(in srgb, #100d27 90%, transparent);
+}
+
+html.arcade-mode .portfolio-contact-form input:focus-visible,
+html.arcade-mode .portfolio-contact-form textarea:focus-visible {
+  border-color: #f6d380;
+  box-shadow: 0 0 8px rgba(246, 211, 128, 0.4);
+}
+
+/* 7. SiteNav HUD Room Indicator */
+html.arcade-mode .arcade-hud-room {
+  border-color: color-mix(in srgb, var(--portfolio-lilac) 50%, transparent);
+  background: color-mix(in srgb, var(--portfolio-lilac) 12%, transparent);
+}
+
+/* 8. SiteFooter Credits Banner */
+html.arcade-mode .arcade-credits-banner {
+  background: color-mix(in srgb, #121028 95%, transparent);
+  border-color: color-mix(in srgb, var(--portfolio-lilac) 45%, transparent);
+}
+
+@media (max-width: 64rem) {
+  html.arcade-mode .portfolio-hero,
+  html.arcade-mode .portfolio-module {
+    min-height: auto;
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+}
+
+/* Pixel-sharp Canvas Rendering */
+.pixelated-canvas {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* =========================================================================
+   Arcade Machine (Desktop Cabinet) & Full-Height Handheld (Mobile)
+   Zero AI Glow · Authentic Retro Hardware Styling
+   ========================================================================= */
+
+.pixel-title {
+  font-family: "Press Start 2P", var(--font-pixel), monospace;
+}
+
+.pixel-sub {
+  font-family: "Silkscreen", var(--font-pixel), monospace;
+}
+
+.retro-read {
+  font-family: "VT323", ui-monospace, monospace;
+}
+
+/* Cabinet Shell (PC) - Matte Hardware (NO GLOW) */
+.arcade-cabinet-outer {
+  background: #121317;
+  border: 4px solid #282a35;
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.95),
+    inset 0 2px 4px rgba(255, 255, 255, 0.06),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.7);
+}
+
+/* T-Molding Cabinet Side Wings (PC) */
+.arcade-wing-left {
+  background: linear-gradient(90deg, #181a24 0%, #12131b 60%, #0c0d12 100%);
+  border-left: 6px solid #f59e0b;
+  box-shadow:
+    -6px 0 20px rgba(245, 158, 11, 0.22),
+    inset 1px 0 2px rgba(255, 255, 255, 0.1);
+}
+
+.arcade-wing-right {
+  background: linear-gradient(270deg, #181a24 0%, #12131b 60%, #0c0d12 100%);
+  border-right: 6px solid #f59e0b;
+  box-shadow:
+    6px 0 20px rgba(245, 158, 11, 0.22),
+    inset -1px 0 2px rgba(255, 255, 255, 0.1);
+}
+
+.arcade-marquee-panel,
+.arcade-marquee-canopy {
+  background: linear-gradient(180deg, #242735 0%, #1a1b25 45%, #111219 100%);
+  border: 3px solid #363948;
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.8),
+    inset 0 1px 2px rgba(255, 255, 255, 0.12);
+}
+
+.arcade-crt-bezel {
+  background: #0d0e12;
+  border: 8px solid #20222b;
+  box-shadow:
+    inset 0 4px 16px rgba(0, 0, 0, 0.9),
+    inset 0 -2px 6px rgba(255, 255, 255, 0.04);
+}
+
+.arcade-crt-screen {
+  background: #090c14;
+  border: 3px solid #161924;
+}
+
+.arcade-crt-scanlines {
+  background: linear-gradient(rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.3) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+.arcade-control-deck {
+  background: linear-gradient(180deg, #242738 0%, #1a1d29 45%, #0f1017 100%);
+  border: 2px solid #3d4257;
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.9),
+    inset 0 2px 4px rgba(255, 255, 255, 0.12);
+}
+
+.arcade-coin-door-base {
+  background: linear-gradient(180deg, #13151f 0%, #0d0e14 50%, #06070a 100%);
+  border-left: 4px solid #1e202c;
+  border-right: 4px solid #1e202c;
+  border-bottom: 4px solid #1e202c;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.95),
+    inset 0 3px 8px rgba(0, 0, 0, 0.9);
+}
+
+.arcade-push-btn {
+  transition:
+    transform 0.05s ease,
+    box-shadow 0.05s ease;
+}
+
+.arcade-push-btn:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.9),
+    inset 0 2px 4px rgba(0, 0, 0, 0.6) !important;
+}
+
+.arcade-speaker-slits {
+  background: repeating-linear-gradient(0deg, #0a0b0e, #0a0b0e 3px, #1c1e28 3px, #1c1e28 6px);
+}
+
+/* Full-Screen Mobile Handheld Chassis */
+.arcade-handheld-chassis {
+  background: linear-gradient(180deg, #181a24 0%, #13141d 100%);
+  border: 2px solid #2b2e40;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+}
+
+/* Responsive Desktop Stage Height to prevent cabinet jumping / resizing & strictly maintain single-screen lock */
+.arcade-fixed-stage {
+  height: 350px;
+  max-height: 360px;
+  overflow: hidden;
+}
+
+@media (min-height: 850px) {
+  .arcade-fixed-stage {
+    height: 390px;
+    max-height: 410px;
+  }
+}
+
+@media (min-height: 980px) {
+  .arcade-fixed-stage {
+    height: 430px;
+    max-height: 450px;
+  }
+}
+
+.arcade-fixed-stage::-webkit-scrollbar {
+  width: 4px;
+}
+
+.arcade-fixed-stage::-webkit-scrollbar-thumb {
+  background: #2b3145;
+  border-radius: 2px;
+}
+
+/* ===================================================================== */
+/* NAMCO NOIR TEKKEN ARCADE CABINET SPECIFIC STYLING                     */
+/* ===================================================================== */
+
+.font-noir {
+  font-family: 'Rajdhani', sans-serif;
+}
+
+/* Namco Noir Side Pillar Glow */
+.noir-light-strip {
+  background: linear-gradient(180deg, #f59e0b 0%, #ef4444 50%, #f59e0b 100%);
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.6), 0 0 30px rgba(239, 68, 68, 0.4);
+}
+
+/* 3D Slanted Noir Control Panel */
+.noir-control-panel {
+  background: linear-gradient(180deg, #1e2230 0%, #11131c 100%);
+  transform: perspective(600px) rotateX(10deg);
+  transform-origin: top;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9), inset 0 2px 3px rgba(255, 255, 255, 0.15);
+}
+
+/* Sanwa Button 3D Depth */
+.sanwa-btn {
+  transition: all 0.08s ease;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.7), 0 6px 12px rgba(0, 0, 0, 0.5), inset 0 2px 2px rgba(255, 255, 255, 0.35);
+}
+.sanwa-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.7), 0 2px 4px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+/* Banapassport / IC Card Reader Glowing Ring */
+.card-reader-ring {
+  background: radial-gradient(circle, #0284c7 10%, #0369a1 40%, #0c4a6e 70%, #082f49 100%);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6), inset 0 0 8px rgba(186, 230, 253, 0.5);
 }
 

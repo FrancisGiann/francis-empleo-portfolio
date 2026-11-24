@@ -7,10 +7,19 @@ import type { Project } from "@/data/projects";
 const actionClass =
   "inline-flex min-h-10 items-center gap-2 px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project, stageNumber }: { project: Project; stageNumber?: number }) {
   const statusLabel = project.statusLabel ?? (project.status === "wip" ? "WIP" : "Completed");
   return (
     <article className="portfolio-project-card project-card group flex h-full min-w-0 flex-col overflow-hidden border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+      {stageNumber !== undefined && (
+        <div className="arcade-stage-card-header flex items-center justify-between border-b border-border bg-primary/10 px-4 py-2 font-pixel text-[10px] uppercase tracking-wider text-primary">
+          <div className="flex items-center gap-2">
+            <span className="inline-block h-2 w-2 animate-pulse bg-primary" />
+            <span className="font-bold">STAGE {String(stageNumber).padStart(2, "0")}</span>
+          </div>
+          <span className="text-[9px] text-muted-foreground">// MISSION READY</span>
+        </div>
+      )}
       <Link
         to="/projects/$projectId"
         params={{ projectId: project.id }}

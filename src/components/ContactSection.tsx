@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { PixelButton } from "@/components/PixelButton";
 import { Reveal } from "@/components/Reveal";
+import { ArcadeRoomBadge } from "@/components/ArcadeRoomBadge";
+import { useKonami } from "@/hooks/use-konami";
 import { SECTION_SHELL_CLASS, SectionHeading } from "@/components/SectionHeading";
 import { profile } from "@/data/projects";
 
@@ -14,6 +16,7 @@ const inputClass =
   "min-h-11 w-full border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 export function ContactSection() {
+  const { enabled: arcadeEnabled } = useKonami();
   const [emailDraftUrl, setEmailDraftUrl] = useState<string | null>(null);
   const [emailError, setEmailError] = useState("");
   const [error, setError] = useState("");
@@ -61,6 +64,7 @@ export function ContactSection() {
       aria-labelledby="contact-heading"
       className={`portfolio-module portfolio-contact ${SECTION_SHELL_CLASS}`}
     >
+      <ArcadeRoomBadge room="06" title="TRANSMISSION SAVE POINT" />
       <Reveal>
         <div className="max-w-2xl">
           <SectionHeading
@@ -88,13 +92,17 @@ export function ContactSection() {
               aria-live="polite"
               className="portfolio-contact-draft mt-8 pixel-step-sm border border-primary/50 bg-primary/5 p-5"
             >
-              <p className="font-semibold">Your email draft is ready.</p>
+              <p className="font-semibold font-pixel text-primary">
+                {arcadeEnabled ? "TRANSMISSION BUFFER READY" : "Your email draft is ready."}
+              </p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 Nothing has been sent. Your email app will open the message, and you'll need to
                 press Send there.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
-                <PixelButton href={emailDraftUrl}>Open email draft</PixelButton>
+                <PixelButton href={emailDraftUrl}>
+                  {arcadeEnabled ? "▶ Dispatch transmission" : "Open email draft"}
+                </PixelButton>
                 <PixelButton type="button" variant="outline" onClick={() => setEmailDraftUrl(null)}>
                   Edit message
                 </PixelButton>
@@ -105,11 +113,29 @@ export function ContactSection() {
           <form
             onSubmit={handleSubmit}
             hidden={Boolean(emailDraftUrl)}
-            className="portfolio-contact-form mt-8 space-y-4 pixel-step border border-border bg-card p-5 shadow-sm sm:p-8"
+            className={`portfolio-contact-form mt-8 space-y-4 pixel-step border border-border bg-card p-5 shadow-sm sm:p-8 ${
+              arcadeEnabled ? "border-primary/50 shadow-[0_0_20px_rgba(185,155,255,0.15)]" : ""
+            }`}
           >
+            {arcadeEnabled && (
+              <div className="flex items-center justify-between border-b border-primary/30 pb-3 font-pixel text-[10px] uppercase text-primary">
+                <div className="flex items-center gap-2">
+                  <span className="inline-block h-2 w-2 animate-pulse bg-primary" />
+                  <span>TRANSMITTER TERMINAL // SECURE FREQUENCY</span>
+                </div>
+                <span className="text-muted-foreground">[READY]</span>
+              </div>
+            )}
+
             <div>
               <label htmlFor="contact-name" className="mb-1 block text-sm font-medium">
-                Name
+                {arcadeEnabled ? (
+                  <span className="font-pixel text-xs text-primary">
+                    &gt; ENTER AGENT CALLSIGN [NAME]:
+                  </span>
+                ) : (
+                  "Name"
+                )}
               </label>
               <input
                 type="text"
@@ -119,12 +145,18 @@ export function ContactSection() {
                 maxLength={MAX_NAME_LENGTH}
                 autoComplete="name"
                 className={inputClass}
-                placeholder="Your name"
+                placeholder={arcadeEnabled ? "> Agent Name" : "Your name"}
               />
             </div>
             <div>
               <label htmlFor="contact-email" className="mb-1 block text-sm font-medium">
-                Email
+                {arcadeEnabled ? (
+                  <span className="font-pixel text-xs text-primary">
+                    &gt; ENTER RETURN FREQUENCY [EMAIL]:
+                  </span>
+                ) : (
+                  "Email"
+                )}
               </label>
               <input
                 type="email"
@@ -135,7 +167,7 @@ export function ContactSection() {
                 maxLength={MAX_EMAIL_LENGTH}
                 autoComplete="email"
                 className={inputClass}
-                placeholder="you@example.com"
+                placeholder={arcadeEnabled ? "> user@network.domain" : "you@example.com"}
                 aria-invalid={Boolean(emailError)}
                 aria-describedby={
                   emailError
@@ -161,7 +193,13 @@ export function ContactSection() {
             </div>
             <div>
               <label htmlFor="contact-message" className="mb-1 block text-sm font-medium">
-                Message
+                {arcadeEnabled ? (
+                  <span className="font-pixel text-xs text-primary">
+                    &gt; ENTER TRANSMISSION DATA [MESSAGE]:
+                  </span>
+                ) : (
+                  "Message"
+                )}
               </label>
               <textarea
                 id="contact-message"
@@ -170,7 +208,9 @@ export function ContactSection() {
                 maxLength={MAX_MESSAGE_LENGTH}
                 rows={5}
                 className={`${inputClass} resize-y`}
-                placeholder="How can I help?"
+                placeholder={
+                  arcadeEnabled ? "> Type your transmission details here..." : "How can I help?"
+                }
               />
               <p className="mt-1 text-xs text-muted-foreground">
                 Up to {MAX_MESSAGE_LENGTH} characters.
@@ -186,7 +226,7 @@ export function ContactSection() {
             <div className="pt-2">
               <PixelButton type="submit" className="contact-submit">
                 <span className="normal-mode-copy">Prepare email draft</span>
-                <span className="arcade-mode-copy">▶ Press Start · prepare email draft</span>
+                <span className="arcade-mode-copy">▶ TRANSMIT DATA · [PRESS START]</span>
               </PixelButton>
             </div>
           </form>

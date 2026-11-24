@@ -1,16 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { ArcadeRoomBadge } from "@/components/ArcadeRoomBadge";
 import { Magnetic } from "@/components/Magnetic";
 import { MiniGame } from "@/components/MiniGame";
 import { PixelButton } from "@/components/PixelButton";
 import { PixelPhoto } from "@/components/PixelPhoto";
 import { RetroModeControl } from "@/components/RetroModeControl";
-import {
-  Dialog,
-  DialogContent,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { useKonami } from "@/hooks/use-konami";
 import { useTypewriter } from "@/hooks/use-typewriter";
 import { isAndroidProject, profile, projects, skillGroups } from "@/data/projects";
@@ -99,7 +96,11 @@ export function Hero() {
 
   const playerStats = (
     <div className="arcade-player-stats" role="group" aria-label="Player stats">
-      <div className="portfolio-player-stat" role="group" aria-label={`${projects.length} projects in the archive`}>
+      <div
+        className="portfolio-player-stat"
+        role="group"
+        aria-label={`${projects.length} projects in the archive`}
+      >
         <div className="portfolio-player-stat-label">
           <span>PROJECTS</span>
           <span>{String(projects.length).padStart(2, "0")}</span>
@@ -165,6 +166,7 @@ export function Hero() {
         </div>
         <div className="portfolio-hero-scrim" aria-hidden="true" />
         <div className="portfolio-hero-inner relative mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+          <ArcadeRoomBadge room="01" title="SPAWN POINT" />
           {arcadeEnabled ? (
             <div className="arcade-game-menu pixel-step">
               {playerPortrait}
@@ -250,10 +252,10 @@ export function Hero() {
           </article>
           <article className="portfolio-hero-stat-card">
             <p className="portfolio-hero-stat-value">{androidProjects.length}</p>
-              <p className="portfolio-hero-stat-label">Android apps</p>
+            <p className="portfolio-hero-stat-label">Android apps</p>
             {prereleaseAndroidCount > 0 && (
               <p className="portfolio-hero-stat-note">
-                  Includes {prereleaseAndroidCount} prerelease reader
+                Includes {prereleaseAndroidCount} prerelease reader
               </p>
             )}
             <Link

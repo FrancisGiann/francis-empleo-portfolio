@@ -7,6 +7,8 @@ import { NowSection } from "@/components/NowSection";
 import { GitHubActivity } from "@/components/GitHubActivity";
 import { ContactSection } from "@/components/ContactSection";
 import { SiteFooter } from "@/components/SiteFooter";
+import { useKonami } from "@/hooks/use-konami";
+import { ArcadeOverworld } from "@/components/arcade/ArcadeOverworld";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,6 +33,12 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const { enabled: arcadeEnabled } = useKonami();
+
+  if (arcadeEnabled) {
+    return <ArcadeOverworld />;
+  }
+
   return (
     <div className="portfolio-shell min-h-screen bg-background text-foreground">
       <SiteNav />

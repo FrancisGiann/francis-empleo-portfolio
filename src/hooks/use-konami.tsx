@@ -1,6 +1,8 @@
 import { useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { ArcadeModeContext, type ArcadeToggleSource } from "@/hooks/arcade-mode-context";
+import { ArcadeTransition } from "@/components/arcade/ArcadeTransition";
+import { arcadeAudio } from "@/components/arcade/arcadeAudio";
 
 const SEQUENCE = [
   "arrowup",
@@ -32,11 +34,26 @@ export function useKonami() {
 export function ArcadeModeProvider({ children }: { children: ReactNode }) {
   const [enabled, setEnabled] = useState(false);
   const enabledRef = useRef(false);
+  const [transition, setTransition] = useState<{
+    active: boolean;
+    direction: "entering" | "exiting";
+  } | null>(null);
+  const isTransitioningRef = useRef(false);
+  const pendingChangeRef = useRef<{ next: boolean; source: ArcadeToggleSource } | null>(null);
 
   useEffect(() => {
     let savedMode = false;
     try {
-      savedMode = localStorage.getItem(STORAGE_KEY) === "1";
+      const searchParams = new URLSearchParams(window.location.search);
+      if (
+        searchParams.get("arcade") === "true" ||
+        searchParams.get("arcade") === "1" ||
+        searchParams.get("mode") === "arcade"
+      ) {
+        savedMode = true;
+      } else {
+        savedMode = localStorage.getItem(STORAGE_KEY) === "1";
+      }
     } catch {
       // The arcade mode can still be toggled for this page view if storage is unavailable.
     }
@@ -46,8 +63,11 @@ export function ArcadeModeProvider({ children }: { children: ReactNode }) {
     return () => document.documentElement.classList.remove("arcade-mode");
   }, []);
 
-  const toggle = useCallback((source: ArcadeToggleSource = "direct") => {
-    const next = !enabledRef.current;
+  const handleMidpoint = useCallback(() => {
+    const pending = pendingChangeRef.current;
+    if (!pending) return;
+
+    const { next, source } = pending;
     enabledRef.current = next;
     setEnabled(next);
     document.documentElement.classList.toggle("arcade-mode", next);
@@ -58,19 +78,45 @@ export function ArcadeModeProvider({ children }: { children: ReactNode }) {
     }
 
     if (next) {
-      toast("ARCADE MODE UNLOCKED", {
+      toast("ARCADE OVERWORLD UNLOCKED", {
         className: "font-pixel",
         description:
           source === "keyboard"
-            ? "Konami code accepted. Play Snake from the home menu."
-            : "Arcade visuals are on. Play Snake from the home menu.",
+            ? "Konami code accepted! Welcome to the 2D Pixel RPG Realm."
+            : "Welcome to the 2D Pixel RPG Realm! Explore with WASD / Touch.",
       });
     } else {
-      toast("ARCADE MODE OFF", {
+      toast("MODERN WEB MODE", {
         className: "font-pixel",
-        description: "The portfolio is back in its illustrated theme.",
+        description: "Back to the standard illustrated portfolio.",
       });
     }
+  }, []);
+
+  const handleComplete = useCallback(() => {
+    isTransitioningRef.current = false;
+    pendingChangeRef.current = null;
+    setTransition(null);
+  }, []);
+
+  const toggle = useCallback((source: ArcadeToggleSource = "direct") => {
+    if (isTransitioningRef.current) return;
+    const next = !enabledRef.current;
+    isTransitioningRef.current = true;
+    pendingChangeRef.current = { next, source };
+
+    // Play retro audio stinger & haptic feedback immediately on action
+    if (next) {
+      arcadeAudio.playBattleStart(true);
+    } else {
+      arcadeAudio.playTransitionOut(true);
+    }
+    arcadeAudio.triggerHaptic(25);
+
+    setTransition({
+      active: true,
+      direction: next ? "entering" : "exiting",
+    });
   }, []);
 
   useEffect(() => {
@@ -91,6 +137,16 @@ export function ArcadeModeProvider({ children }: { children: ReactNode }) {
   }, [toggle]);
 
   return (
-    <ArcadeModeContext.Provider value={{ enabled, toggle }}>{children}</ArcadeModeContext.Provider>
+    <ArcadeModeContext.Provider value={{ enabled, toggle }}>
+      {children}
+      {transition && (
+        <ArcadeTransition
+          isActive={transition.active}
+          direction={transition.direction}
+          onMidpoint={handleMidpoint}
+          onComplete={handleComplete}
+        />
+      )}
+    </ArcadeModeContext.Provider>
   );
 }
