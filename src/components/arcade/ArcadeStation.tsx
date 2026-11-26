@@ -656,7 +656,7 @@ export function ArcadeStation({ onExit }: ArcadeStationProps) {
 
   return (
     <div className="fixed inset-0 z-50 h-[100dvh] w-full bg-[#06070a] text-slate-200 select-none overflow-hidden flex flex-col items-center justify-center">
-      {/* Authentic Retro Arcade Room Atmospheric Background (Vignette, Dot-Grid, Drifting Dust, Floor Shadow) */}
+      {/* Neon arcade hall background */}
       <ArcadeBackground />
 
       {/* Desktop View Switcher Header (Always accessible on Desktop) */}
