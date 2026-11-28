@@ -69,8 +69,7 @@ export function PixelParticles({ className = "" }: { className?: string }) {
             p.x = Math.random();
           }
         }
-        const x =
-          p.x * W + (reduced ? 0 : Math.sin(t * 0.5 + p.phase) * p.sway * dpr);
+        const x = p.x * W + (reduced ? 0 : Math.sin(t * 0.5 + p.phase) * p.sway * dpr);
         const y = p.y * H;
         const s = p.s * dpr;
         ctx.globalAlpha = p.o;

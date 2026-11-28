@@ -1620,7 +1620,8 @@ export function ArcadeStation({ onExit }: ArcadeStationProps) {
                 onTouchEnd={handleTouchEnd}
                 className="arcade-crt-screen rounded-xl p-2 sm:p-2.5 bg-[#090c14] border border-[#161924] relative overflow-hidden flex flex-col justify-between h-[330px] sm:h-[350px] max-h-[350px] w-full"
               >
-                <div className="arcade-crt-scanlines absolute inset-0 z-20 pointer-events-none" />
+                {/* Ultra-subtle LCD glass reflection; scanlines are scoped to the screenshot stage */}
+                <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-tr from-transparent via-transparent to-white/[0.03]" />
 
                 {/* --------------------------------------------------- */}
                 {/* MOBILE TAB 1: PROJECTS (NORMAL & TECH SPECS VIEW)   */}
@@ -1651,7 +1652,8 @@ export function ArcadeStation({ onExit }: ArcadeStationProps) {
                           className="w-full h-full object-cover"
                           alt={activeGame.title}
                         />
-                        <div className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 bg-black/85 text-[8px] font-mono text-emerald-400 rounded flex items-center gap-1 border border-emerald-950">
+                        <div className="arcade-crt-scanlines absolute inset-0 pointer-events-none z-10 opacity-20" />
+                        <div className="absolute bottom-1.5 left-1.5 z-20 px-1.5 py-0.5 bg-black/85 text-[8px] font-mono text-emerald-400 rounded flex items-center gap-1 border border-emerald-950">
                           <ChevronLeft className="w-2.5 h-2.5" />
                           <span>SWIPE</span>
                           <ChevronRight className="w-2.5 h-2.5" />
@@ -1661,7 +1663,7 @@ export function ArcadeStation({ onExit }: ArcadeStationProps) {
                             href={activeGame.repositoryUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="absolute bottom-1.5 right-1.5 flex min-h-11 min-w-11 items-center justify-center rounded border border-slate-800 bg-black/85 px-2 py-1 text-[10px] font-mono text-cyan-300 underline"
+                            className="absolute bottom-1.5 right-1.5 z-20 flex min-h-11 min-w-11 items-center justify-center rounded border border-slate-800 bg-black/85 px-2 py-1 text-[10px] font-mono text-cyan-300 underline"
                           >
                             <span>Code</span>
                             <ExternalLink className="ml-1 inline h-3 w-3" />

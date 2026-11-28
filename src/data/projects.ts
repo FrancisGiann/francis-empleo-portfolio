@@ -86,12 +86,14 @@ export const projects: Project[] = [
       {
         src: "/references/gallery/sevilla-hotel-rooms.webp",
         alt: "Sevilla360 Hotel Rooms listing showing the Kristel Standard room, nightly rate, capacity, and booking controls.",
-        caption: "Browse the Hotel Rooms carousel and review the Kristel Standard room before booking.",
+        caption:
+          "Browse the Hotel Rooms carousel and review the Kristel Standard room before booking.",
       },
       {
         src: "/references/gallery/sevilla-select-venue.webp",
         alt: "Event booking Choose step with Infinity Hall selected and its venue information and amenities visible.",
-        caption: "Choose Infinity Hall and review its venue information and amenities before selecting dates.",
+        caption:
+          "Choose Infinity Hall and review its venue information and amenities before selecting dates.",
       },
       {
         src: "/references/gallery/sevilla-booking-calendar.webp",
@@ -107,7 +109,8 @@ export const projects: Project[] = [
     ],
     showcaseImage: "/showcases/sevilla360-homepage.webp",
     mediaAspect: "16:9",
-    imageAlt: "Sevilla360 homepage with the resort pool and links to book a stay or explore the property.",
+    imageAlt:
+      "Sevilla360 homepage with the resort pool and links to book a stay or explore the property.",
     mediaNote: "Live resort homepage capture.",
     external: {
       repo: "https://github.com/FrancisGiann/Sevilla360",
@@ -435,12 +438,14 @@ export const projects: Project[] = [
       {
         src: "/references/gallery/rko-v5_1-overview.png",
         alt: "RKO v5.1 historical strategy comparison with a notice that no candidate was selected.",
-        caption: "Compare fixed strategy rules on previously inspected history; no candidate was selected.",
+        caption:
+          "Compare fixed strategy rules on previously inspected history; no candidate was selected.",
       },
       {
         src: "/references/gallery/rko-v5_1-forward-review.png",
         alt: "RKO timed paper-session review showing a one-minute duration and zero trades expected.",
-        caption: "Review a timed paper session before starting; the one-minute QA run ended with no fills or positions.",
+        caption:
+          "Review a timed paper session before starting; the one-minute QA run ended with no fills or positions.",
       },
     ],
     coverageNote:

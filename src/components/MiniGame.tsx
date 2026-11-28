@@ -235,7 +235,10 @@ export function MiniGame() {
         <p className="font-pixel text-[10px] uppercase tracking-[0.2em] text-primary">
           Secret unlock · bonus game
         </p>
-        <DialogTitle id="bonus-stage-heading" className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
+        <DialogTitle
+          id="bonus-stage-heading"
+          className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl"
+        >
           Bonus Stage: Snake
         </DialogTitle>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">

@@ -77,7 +77,7 @@ export function PixelPhoto({ src, alt, width, height, pixelSrc }: PixelPhotoProp
         height={height}
         className="absolute inset-0 h-full w-full object-cover"
       />
-      
+
       {pixelSrc ? (
         <img
           src={pixelSrc}
@@ -92,7 +92,7 @@ export function PixelPhoto({ src, alt, width, height, pixelSrc }: PixelPhotoProp
           className="pointer-events-none absolute inset-0 h-full w-full opacity-0 [image-rendering:pixelated] transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
         />
       )}
-      
+
       <span
         aria-hidden
         className="pointer-events-none absolute bottom-2 right-2 font-pixel text-[9px] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"

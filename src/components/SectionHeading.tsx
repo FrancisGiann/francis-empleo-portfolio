@@ -25,9 +25,7 @@ export function SectionHeading({
 
   return (
     <>
-      <p
-        className="font-pixel text-xs uppercase tracking-[0.25em] text-primary"
-      >
+      <p className="font-pixel text-xs uppercase tracking-[0.25em] text-primary">
         <span className="normal-mode-copy">{eyebrow}</span>
         <span className="arcade-mode-copy">{arcadeEyebrow ?? eyebrow}</span>
       </p>
