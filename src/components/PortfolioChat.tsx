@@ -1,6 +1,17 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { MessageCircle, RotateCcw, Send, Square } from "lucide-react";
+import {
+  ArrowUpRight,
+  ExternalLink,
+  FileText,
+  Info,
+  Mail,
+  MessageCircle,
+  RotateCcw,
+  Send,
+  Sparkles,
+  Square,
+} from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -9,7 +20,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { getProject, profile } from "@/data/projects";
+import { getProject, profile, projects } from "@/data/projects";
 import {
   MAX_CHAT_MESSAGE_LENGTH,
   createBoundedChatRequest,
@@ -37,7 +48,16 @@ const generalPrompts: ChatPrompt[] = [
   { label: "About Francis", question: "Can you tell me about yourself?" },
   { label: "Projects", question: "What projects have you worked on?" },
   { label: "Skills", question: "What skills do you have?" },
+  { label: "Android apps", question: "What Android apps have you built?" },
 ];
+
+const allowedProjectExternalUrls = new Set(
+  projects.flatMap((project) =>
+    [project.external?.demo, project.external?.repo].filter(
+      (url): url is string => typeof url === "string" && url.length > 0,
+    ),
+  ),
+);
 
 function newMessage(
   role: ChatMessage["role"],
@@ -94,12 +114,85 @@ function safeLinks(links: unknown): ChatLink[] {
         href === profile.github ||
         href === profile.linkedin ||
         href === profile.resumeHref ||
-        href === "/#about")
+        href === "/#about" ||
+        href === "/#projects" ||
+        href === "/#now" ||
+        href === "/#contact" ||
+        allowedProjectExternalUrls.has(href))
     ) {
       safe.push({ label: link["label"], href });
     }
   }
   return safe;
+}
+
+function LinkBadgeIcon({ href }: { href?: string }) {
+  if (!href) return <ArrowUpRight aria-hidden className="h-3.5 w-3.5 shrink-0 opacity-75" />;
+  if (href.startsWith("mailto:")) return <Mail aria-hidden className="h-3.5 w-3.5 shrink-0" />;
+  if (href === profile.resumeHref) {
+    return <FileText aria-hidden className="h-3.5 w-3.5 shrink-0" />;
+  }
+  if (href.startsWith("/#")) {
+    return <ArrowUpRight aria-hidden className="h-3.5 w-3.5 shrink-0 opacity-75" />;
+  }
+  return <ExternalLink aria-hidden className="h-3.5 w-3.5 shrink-0 opacity-75" />;
+}
+
+function FormattedMessageText({ text }: { text: string }) {
+  const blocks = text.split(/\n{2,}/);
+  return (
+    <div className="space-y-2.5 text-sm leading-relaxed">
+      {blocks.map((block, blockIndex) => {
+        const lines = block.split("\n").filter((line) => line.trim().length > 0);
+        const bulletLines = lines.filter((line) => /^[-•]\s+/.test(line.trim()));
+        if (bulletLines.length > 0 && bulletLines.length === lines.length) {
+          return (
+            <ul key={blockIndex} className="space-y-1.5 pl-1">
+              {lines.map((line, lineIndex) => (
+                <li key={lineIndex} className="flex items-start gap-2">
+                  <span
+                    aria-hidden
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/80"
+                  />
+                  <span className="min-w-0 break-words">{line.trim().replace(/^[-•]\s+/, "")}</span>
+                </li>
+              ))}
+            </ul>
+          );
+        }
+
+        if (bulletLines.length > 0) {
+          const firstBulletIndex = lines.findIndex((line) => /^[-•]\s+/.test(line.trim()));
+          const intro = lines.slice(0, firstBulletIndex).join(" ");
+          const listItems = lines.slice(firstBulletIndex);
+          return (
+            <div key={blockIndex} className="space-y-2">
+              {intro ? <p className="break-words">{intro}</p> : null}
+              <ul className="space-y-1.5 pl-1">
+                {listItems.map((line, lineIndex) => (
+                  <li key={lineIndex} className="flex items-start gap-2">
+                    <span
+                      aria-hidden
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/80"
+                    />
+                    <span className="min-w-0 break-words">
+                      {line.trim().replace(/^[-•]\s+/, "")}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        }
+
+        return (
+          <p key={blockIndex} className="whitespace-pre-wrap break-words">
+            {block}
+          </p>
+        );
+      })}
+    </div>
+  );
 }
 
 function safePrompts(prompts: unknown): ChatPrompt[] {
@@ -137,6 +230,7 @@ export function PortfolioChat() {
   const [lastReplyMode, setLastReplyMode] = useState<ReplyMode | null>(null);
   const [notice, setNotice] = useState("");
   const [pendingQuestion, setPendingQuestion] = useState("");
+  const [showInfo, setShowInfo] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const transcriptRef = useRef<HTMLDivElement>(null);
   const activeControllerRef = useRef<AbortController | null>(null);
@@ -147,6 +241,7 @@ export function PortfolioChat() {
     const id = match?.[1];
     return id && getProject(id) ? id : undefined;
   }, [pathname]);
+  const routeProject = routeProjectId ? getProject(routeProjectId) : undefined;
 
   useEffect(() => {
     const scrollToLatest = () => {
@@ -361,12 +456,12 @@ export function PortfolioChat() {
 
   const modeLabel =
     lastReplyMode === "ai"
-      ? "Gemini reply"
+      ? "Gemini live"
       : lastReplyMode === "portfolio"
-        ? "Portfolio answer"
+        ? "Portfolio guide"
         : lastReplyMode === "unavailable"
-          ? "Live replies unavailable"
-          : null;
+          ? "Offline fallback"
+          : "AI assistant";
 
   return (
     <>
@@ -375,10 +470,28 @@ export function PortfolioChat() {
           <button
             type="button"
             aria-label="Chat with Francis's AI portfolio assistant"
-            className="fixed bottom-4 right-4 z-40 inline-flex min-h-11 items-center gap-1.5 rounded-md border border-primary bg-primary px-2.5 py-2 text-xs font-semibold text-primary-foreground shadow-lg transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:gap-2 sm:px-4 sm:py-3 sm:text-sm"
+            className="group fixed bottom-4 right-4 z-40 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-primary/35 bg-card/95 py-1.5 pl-2 pr-4 text-xs font-semibold text-foreground shadow-lg shadow-primary/10 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:shadow-xl hover:shadow-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transform-none sm:bottom-5 sm:right-5 sm:text-sm"
           >
-            <MessageCircle aria-hidden className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-            Chat with Francis
+            <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 ring-1 ring-primary/30">
+              <img
+                src={portrait}
+                alt=""
+                className="h-8 w-8 rounded-full object-cover"
+                width={32}
+                height={32}
+              />
+              <span
+                aria-hidden
+                className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-card bg-emerald-500"
+              />
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span>Ask Francis</span>
+              <Sparkles
+                aria-hidden
+                className="h-3.5 w-3.5 text-primary transition-transform duration-200 group-hover:scale-110 motion-reduce:transform-none"
+              />
+            </span>
           </button>
         </DialogTrigger>
         <DialogContent
@@ -386,60 +499,101 @@ export function PortfolioChat() {
             event.preventDefault();
             textareaRef.current?.focus();
           }}
-          className="fixed left-auto top-auto right-4 bottom-4 flex h-[min(44rem,calc(100dvh-2rem))] w-[min(28rem,calc(100vw-2rem))] translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-xl border border-border bg-background p-0 shadow-2xl duration-200 [&>button:last-child]:right-3 [&>button:last-child]:top-3 [&>button:last-child]:z-10 [&>button:last-child]:flex [&>button:last-child]:h-11 [&>button:last-child]:w-11 [&>button:last-child]:items-center [&>button:last-child]:justify-center [&>button:last-child]:rounded-md [&>button:last-child]:border [&>button:last-child]:border-border [&>button:last-child]:bg-background [&>button:last-child]:opacity-100 [&>button:last-child]:focus-visible:ring-2 [&>button:last-child]:focus-visible:ring-inset [&>button:last-child]:focus-visible:ring-ring"
+          className="fixed left-auto top-auto right-3 bottom-3 flex h-[min(45rem,calc(100dvh-1.5rem))] w-[min(28.5rem,calc(100vw-1.5rem))] translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-background/95 p-0 shadow-2xl shadow-black/20 backdrop-blur-xl duration-200 sm:right-5 sm:bottom-5 [&>button:last-child]:right-3 [&>button:last-child]:top-3.5 [&>button:last-child]:z-10 [&>button:last-child]:flex [&>button:last-child]:h-9 [&>button:last-child]:w-9 [&>button:last-child]:items-center [&>button:last-child]:justify-center [&>button:last-child]:rounded-lg [&>button:last-child]:border [&>button:last-child]:border-border/70 [&>button:last-child]:bg-background/80 [&>button:last-child]:text-muted-foreground [&>button:last-child]:opacity-100 [&>button:last-child]:transition-colors [&>button:last-child]:hover:border-primary/40 [&>button:last-child]:hover:bg-muted [&>button:last-child]:hover:text-foreground [&>button:last-child]:focus-visible:ring-2 [&>button:last-child]:focus-visible:ring-ring"
         >
-          <DialogHeader className="shrink-0 border-b border-border bg-card px-4 py-3 pr-16 text-left sm:px-5">
-            <div className="flex min-h-11 items-center gap-3">
-              <img
-                src={portrait}
-                alt=""
-                className="h-11 w-11 shrink-0 rounded-full border border-border object-cover"
-                width={44}
-                height={44}
-              />
-              <div className="min-w-0">
-                <DialogTitle className="truncate font-heading text-base font-bold">
-                  {profile.name}
-                </DialogTitle>
-                <p className="mt-0.5 text-xs text-muted-foreground">AI assistant · Gemini</p>
+          <div
+            aria-hidden
+            className="h-1 w-full shrink-0 bg-gradient-to-r from-primary/60 via-primary to-primary/60"
+          />
+          <DialogHeader className="shrink-0 border-b border-border/70 bg-card/85 px-4 py-3 pr-14 text-left backdrop-blur-md">
+            <div className="flex min-h-10 items-center gap-3">
+              <div className="relative shrink-0">
+                <img
+                  src={portrait}
+                  alt=""
+                  className="h-10 w-10 rounded-full border border-primary/30 object-cover ring-2 ring-primary/15"
+                  width={40}
+                  height={40}
+                />
+                <span
+                  aria-hidden
+                  className={`absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-card ${
+                    lastReplyMode === "unavailable" ? "bg-amber-500" : "bg-emerald-500"
+                  }`}
+                />
               </div>
-              <button
-                type="button"
-                onClick={resetConversation}
-                aria-label="Reset chat"
-                title="Reset chat"
-                className="ml-auto inline-flex h-11 w-11 shrink-0 items-center justify-center text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <RotateCcw aria-hidden className="h-3.5 w-3.5" />
-              </button>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2">
+                  <DialogTitle className="truncate font-heading text-sm font-bold sm:text-base">
+                    {profile.name}
+                  </DialogTitle>
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-primary/25 bg-primary/10 px-2 py-0.5 font-pixel text-[9px] uppercase tracking-wider text-primary">
+                    <Sparkles aria-hidden className="h-2.5 w-2.5" />
+                    AI
+                  </span>
+                </div>
+                <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
+                  <span>{modeLabel}</span>
+                  {routeProject ? (
+                    <>
+                      <span aria-hidden className="text-border">
+                        ·
+                      </span>
+                      <span className="truncate font-medium text-primary">
+                        Viewing {routeProject.title}
+                      </span>
+                    </>
+                  ) : null}
+                </div>
+              </div>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setShowInfo((prev) => !prev)}
+                  aria-expanded={showInfo}
+                  aria-label="How this chat works"
+                  title="How this chat works"
+                  className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                    showInfo
+                      ? "border-primary/40 bg-primary/10 text-primary"
+                      : "border-transparent text-muted-foreground hover:border-border/70 hover:bg-muted hover:text-foreground"
+                  }`}
+                >
+                  <Info aria-hidden className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={resetConversation}
+                  aria-label="Reset chat"
+                  title="Reset chat"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-transparent text-muted-foreground transition-colors hover:border-border/70 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <RotateCcw aria-hidden className="h-4 w-4" />
+                </button>
+              </div>
             </div>
             <DialogDescription className="sr-only">
-              AI assistant powered by Gemini. Open the chat information for message handling
-              details.
+              AI portfolio assistant for Francis Giann Empleo. Toggle the info button for data and
+              privacy details.
             </DialogDescription>
-            <details className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              <summary className="min-h-8 cursor-pointer py-1 font-medium text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                How this chat works
-              </summary>
-              <p className="max-w-prose pb-1">
-                Live replies are processed by Google. On the free tier, messages may be used to
-                improve Google's products. Nothing is sent to Francis.{" "}
+          </DialogHeader>
+
+          {showInfo && (
+            <div className="shrink-0 border-b border-border/70 bg-muted/50 px-4 py-2.5 text-xs leading-relaxed text-muted-foreground">
+              <p>
+                Live replies use Google's Gemini API. On the free tier, Google may use messages to
+                improve its products. Nothing is sent directly to Francis.{" "}
                 <a
-                  href="https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite"
+                  href="https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-flash-lite"
                   target="_blank"
                   rel="noreferrer"
                   className="font-medium text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  Details
+                  Pricing &amp; terms
                 </a>
               </p>
-            </details>
-            {modeLabel && (
-              <span className="mt-1 inline-flex min-h-6 w-fit items-center border border-primary/30 bg-primary/5 px-2 text-[11px] font-medium text-primary">
-                {modeLabel}
-              </span>
-            )}
-          </DialogHeader>
+            </div>
+          )}
 
           <div
             ref={transcriptRef}
@@ -448,26 +602,38 @@ export function PortfolioChat() {
             aria-live="polite"
             aria-relevant="additions text"
             aria-atomic="false"
-            className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 py-5 sm:px-5"
+            className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain bg-gradient-to-b from-muted/20 via-background to-muted/10 px-4 py-4 sm:px-5"
           >
             {messages.map((message, index) => (
               <div
                 key={message.id}
-                className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
+                className={`flex items-end gap-2 ${
+                  message.role === "user" ? "justify-end" : "justify-start"
+                }`}
               >
+                {message.role === "assistant" && (
+                  <img
+                    src={portrait}
+                    alt=""
+                    className="mb-1 hidden h-6 w-6 shrink-0 rounded-full border border-border/80 object-cover sm:block"
+                    width={24}
+                    height={24}
+                  />
+                )}
                 <article
                   aria-label={
                     message.role === "user" ? "Your message" : "Portfolio assistant reply"
                   }
-                  className={`max-w-[90%] space-y-3 px-4 py-3 text-sm leading-relaxed ${
+                  className={`max-w-[88%] space-y-3 px-4 py-3 ${
                     message.role === "user"
-                      ? "rounded-xl rounded-br-sm bg-primary text-primary-foreground"
-                      : "rounded-xl rounded-bl-sm border border-border bg-card text-card-foreground"
+                      ? "rounded-2xl rounded-br-sm bg-primary text-primary-foreground shadow-sm shadow-primary/15"
+                      : "rounded-2xl rounded-bl-sm border border-border/80 bg-card/95 text-card-foreground shadow-xs"
                   }`}
                 >
-                  <p className="whitespace-pre-wrap break-words">{message.text}</p>
+                  <FormattedMessageText text={message.text} />
+
                   {message.role === "assistant" && message.links.length > 0 && (
-                    <div className="flex flex-wrap gap-2 border-t border-border/70 pt-3">
+                    <div className="flex flex-wrap gap-1.5 border-t border-border/60 pt-2.5">
                       {message.links.map((link) =>
                         link.projectId && getProject(link.projectId) ? (
                           <Link
@@ -476,18 +642,20 @@ export function PortfolioChat() {
                             params={{ projectId: link.projectId }}
                             viewTransition={{ types: ["route"] }}
                             onClick={() => setOpen(false)}
-                            className="inline-flex min-h-11 items-center border border-primary/40 px-3 text-xs font-medium text-primary hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-primary/25 bg-primary/5 px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:border-primary/50 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
-                            {link.label}
+                            <span>{link.label}</span>
+                            <ArrowUpRight aria-hidden className="h-3.5 w-3.5 shrink-0 opacity-75" />
                           </Link>
-                        ) : link.href === "/#about" ? (
+                        ) : link.href && link.href.startsWith("/#") ? (
                           <a
                             key={`${link.label}-${link.href}`}
                             href={link.href}
                             onClick={() => setOpen(false)}
-                            className="inline-flex min-h-11 items-center border border-primary/40 px-3 text-xs font-medium text-primary hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-primary/25 bg-primary/5 px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:border-primary/50 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
-                            {link.label}
+                            <span>{link.label}</span>
+                            <LinkBadgeIcon href={link.href} />
                           </a>
                         ) : link.href ? (
                           <a
@@ -495,14 +663,16 @@ export function PortfolioChat() {
                             href={link.href}
                             target={link.href.startsWith("https:") ? "_blank" : undefined}
                             rel={link.href.startsWith("https:") ? "noreferrer" : undefined}
-                            className="inline-flex min-h-11 items-center border border-primary/40 px-3 text-xs font-medium text-primary hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-primary/25 bg-primary/5 px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:border-primary/50 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
-                            {link.label}
+                            <span>{link.label}</span>
+                            <LinkBadgeIcon href={link.href} />
                           </a>
                         ) : null,
                       )}
                     </div>
                   )}
+
                   {message.role === "assistant" &&
                     index === messages.length - 1 &&
                     message.retryable && (
@@ -516,24 +686,29 @@ export function PortfolioChat() {
                             .find((item) => item.role === "user");
                           if (previousUser) void sendQuestion(previousUser.text, true);
                         }}
-                        className="inline-flex min-h-11 items-center gap-2 border border-border px-3 text-xs font-medium text-foreground hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                        className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
                       >
                         <RotateCcw aria-hidden className="h-3.5 w-3.5" />
                         Try again
                       </button>
                     )}
+
                   {message.role === "assistant" &&
                     index === messages.length - 1 &&
                     message.prompts.length > 0 && (
-                      <div className="flex flex-wrap gap-2 pt-1">
+                      <div className="flex flex-wrap gap-1.5 pt-0.5">
                         {message.prompts.map((prompt) => (
                           <button
                             key={`${prompt.label}-${prompt.question}`}
                             type="button"
                             disabled={isPending}
                             onClick={() => void sendQuestion(prompt.question)}
-                            className="inline-flex min-h-11 items-center border border-border bg-background px-3 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                            className="inline-flex min-h-9 items-center gap-1 rounded-full border border-border/80 bg-background/90 px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary/5 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
                           >
+                            <MessageCircle
+                              aria-hidden
+                              className="h-3 w-3 shrink-0 text-primary/70"
+                            />
                             {prompt.label}
                           </button>
                         ))}
@@ -543,28 +718,45 @@ export function PortfolioChat() {
               </div>
             ))}
             {isPending && (
-              <div className="flex justify-start" role="status" aria-live="polite">
-                <div className="max-w-[90%] border border-border bg-card px-4 py-3 text-sm text-muted-foreground">
-                  <span className="inline-flex items-center gap-2">
-                    <span className="h-2 w-2 animate-pulse bg-primary" aria-hidden />
-                    Preparing a reply…
+              <div className="flex items-end gap-2" role="status" aria-live="polite">
+                <img
+                  src={portrait}
+                  alt=""
+                  className="mb-1 hidden h-6 w-6 shrink-0 rounded-full border border-border/80 object-cover sm:block"
+                  width={24}
+                  height={24}
+                />
+                <div className="inline-flex items-center gap-2.5 rounded-2xl rounded-bl-sm border border-border/80 bg-card/95 px-4 py-3 text-xs font-medium text-muted-foreground shadow-xs">
+                  <span className="inline-flex items-center gap-1" aria-hidden>
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-primary [animation-delay:-0.24s] motion-reduce:animate-none" />
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-primary [animation-delay:-0.12s] motion-reduce:animate-none" />
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-primary motion-reduce:animate-none" />
                   </span>
+                  <span>Thinking…</span>
                 </div>
               </div>
             )}
             <div aria-hidden className="h-px" />
           </div>
 
-          <div className="shrink-0 border-t border-border bg-background px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:px-5">
+          <div className="shrink-0 border-t border-border/70 bg-card/60 px-4 pb-[max(0.875rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md sm:px-5">
             {notice && (
-              <p className="mb-2 text-xs leading-relaxed text-muted-foreground">{notice}</p>
+              <p className="mb-2 rounded-lg border border-border/70 bg-muted/50 px-2.5 py-1.5 text-[11px] leading-relaxed text-muted-foreground">
+                {notice}
+              </p>
             )}
             {error && (
-              <p role="alert" className="mb-2 text-xs leading-relaxed text-destructive">
+              <p
+                role="alert"
+                className="mb-2 rounded-lg border border-destructive/30 bg-destructive/10 px-2.5 py-1.5 text-xs leading-relaxed text-destructive"
+              >
                 {error}
               </p>
             )}
-            <form onSubmit={handleSubmit} className="flex items-end gap-2">
+            <form
+              onSubmit={handleSubmit}
+              className="flex items-end gap-2 rounded-xl border border-input bg-background/95 p-1.5 shadow-xs transition-colors focus-within:border-primary/60 focus-within:ring-2 focus-within:ring-ring/20"
+            >
               <label htmlFor="portfolio-chat-composer" className="sr-only">
                 Your question
               </label>
@@ -579,8 +771,12 @@ export function PortfolioChat() {
                 onKeyDown={handleComposerKeyDown}
                 maxLength={MAX_CHAT_MESSAGE_LENGTH}
                 rows={2}
-                placeholder="Ask about me or my work…"
-                className="min-h-11 max-h-32 min-w-0 flex-1 resize-y border border-input bg-background px-3 py-2 text-sm leading-relaxed placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                placeholder={
+                  routeProject
+                    ? `Ask about ${routeProject.title} or anything else…`
+                    : "Ask about Francis, projects, or stack…"
+                }
+                className="min-h-10 max-h-32 min-w-0 flex-1 resize-none border-0 bg-transparent px-2.5 py-1.5 text-sm leading-relaxed placeholder:text-muted-foreground focus:outline-none focus:ring-0 disabled:opacity-60"
                 aria-describedby="portfolio-chat-hint"
                 disabled={isPending}
               />
@@ -588,7 +784,7 @@ export function PortfolioChat() {
                 <button
                   type="button"
                   onClick={stopResponse}
-                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border bg-background text-foreground hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   aria-label={`Stop reply to: ${pendingQuestion}`}
                 >
                   <Square aria-hidden className="h-4 w-4 fill-current" />
@@ -597,7 +793,7 @@ export function PortfolioChat() {
                 <button
                   type="submit"
                   disabled={!draft.trim()}
-                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-primary bg-primary text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs transition-all hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-40"
                   aria-label="Send question"
                 >
                   <Send aria-hidden className="h-4 w-4" />
@@ -606,12 +802,14 @@ export function PortfolioChat() {
             </form>
             <div
               id="portfolio-chat-hint"
-              className="mt-2 flex items-center justify-between gap-2 text-[11px] text-muted-foreground"
+              className="mt-1.5 flex items-center justify-between gap-2 px-1 text-[11px] text-muted-foreground"
             >
-              <span>Enter to send · Shift+Enter for a new line</span>
-              <span>
-                {draft.length}/{MAX_CHAT_MESSAGE_LENGTH}
-              </span>
+              <span>Enter to send · Shift+Enter for new line</span>
+              {draft.length > 0 && (
+                <span>
+                  {draft.length}/{MAX_CHAT_MESSAGE_LENGTH}
+                </span>
+              )}
             </div>
           </div>
         </DialogContent>

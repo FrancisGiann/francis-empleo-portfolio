@@ -186,7 +186,7 @@ describe("portfolio chat server", () => {
     const result = await response.json();
 
     expect(capturedUrl).toBe(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent",
     );
     expect(capturedHeaders.get("x-goog-api-key")).toBe("test-secret");
     expect(capturedUrl).not.toContain("test-secret");
@@ -197,11 +197,50 @@ describe("portfolio chat server", () => {
       { role: "user", parts: [{ text: "What are you working on?" }] },
     ]);
     expect(JSON.stringify(capturedBody["systemInstruction"])).toContain("qualitative draft");
-    expect(JSON.stringify(capturedBody["generationConfig"])).toContain("MINIMAL");
+    expect(capturedBody["generationConfig"]).toEqual({
+      maxOutputTokens: 900,
+      temperature: 0.7,
+      candidateCount: 1,
+    });
     expect(result.mode).toBe("ai");
     expect(result.text).toBe("I'm Francis.\n This is my portfolio.");
     expect(JSON.stringify(result)).not.toContain("test-secret");
     expect(response.headers.get("cache-control")).toContain("no-store");
+  });
+
+  test("handles natural portfolio queries, project aliases, tech questions, and MAX_TOKENS replies without unnecessary fallbacks", async () => {
+    expect(answerPortfolioQuestion("What Android apps have you built?").text).toContain("PonPon");
+    expect(answerPortfolioQuestion("What Android apps have you built?").text).toContain("Arkhive");
+    expect(resolveChatProjectId("Tell me about PanelReady", undefined)).toBe("defense-studio");
+    expect(answerPortfolioQuestion("Do you know React?").text).toContain("HealthMate");
+    expect(answerPortfolioQuestion("What features does PonPon have?").text).toContain("budgets");
+    expect(
+      answerPortfolioQuestion("Where is the GitHub repo for Sevilla360?").links.some(
+        (link) => link.href === "https://github.com/FrancisGiann/Sevilla360",
+      ),
+    ).toBe(true);
+    expect(answerPortfolioQuestion("Thanks!").text).toContain("Anytime");
+    expect(answerPortfolioQuestion("How do you approach building software?").text).toContain(
+      "mapping out",
+    );
+
+    const handle = createPortfolioChatHandler({
+      env: { GEMINI_API_KEY: "test-secret" },
+      limiter: newLimiter(),
+      fetcher: async () =>
+        Response.json({
+          candidates: [
+            {
+              finishReason: "MAX_TOKENS",
+              content: { parts: [{ text: "I built Sevilla360 with PHP and MariaDB." }] },
+            },
+          ],
+        }),
+    });
+    const response = await handle(makeRequest(makePayload([{ role: "user", content: "Hi" }])));
+    const result = await response.json();
+    expect(result.mode).toBe("ai");
+    expect(result.text).toContain("Sevilla360");
   });
 
   test("rejects invalid roles, malformed history, oversized messages, injected fields, and cross-origin requests", async () => {
