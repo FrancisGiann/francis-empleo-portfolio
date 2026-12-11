@@ -469,28 +469,57 @@ export function PortfolioChat() {
         <DialogTrigger asChild>
           <button
             type="button"
-            aria-label="Chat with Francis's AI portfolio assistant"
-            className="group fixed bottom-4 right-4 z-40 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-primary/35 bg-card/95 py-1.5 pl-2 pr-4 text-xs font-semibold text-foreground shadow-lg shadow-primary/10 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:shadow-xl hover:shadow-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transform-none sm:bottom-5 sm:right-5 sm:text-sm"
+            aria-label={
+              routeProject
+                ? `Chat with Francis's AI assistant about ${routeProject.title}`
+                : "Chat with Francis's AI portfolio assistant"
+            }
+            className="group fixed bottom-4 right-4 z-40 rounded-2xl bg-gradient-to-br from-primary/70 via-primary/30 to-primary/60 p-[1px] text-left shadow-xl shadow-primary/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-primary/30 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transform-none motion-reduce:transition-none sm:bottom-5 sm:right-5"
           >
-            <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 ring-1 ring-primary/30">
-              <img
-                src={portrait}
-                alt=""
-                className="h-8 w-8 rounded-full object-cover"
-                width={32}
-                height={32}
-              />
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -inset-1 -z-10 rounded-2xl bg-gradient-to-r from-primary/35 via-primary/15 to-primary/35 opacity-60 blur-md transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none"
+            />
+            <span className="relative flex min-h-12 items-center gap-2.5 overflow-hidden rounded-[15px] bg-card/95 py-2 pl-2.5 pr-2.5 backdrop-blur-xl sm:gap-3 sm:pl-3 sm:pr-3">
               <span
                 aria-hidden
-                className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-card bg-emerald-500"
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-primary/15 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full motion-reduce:hidden"
               />
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span>Ask Francis</span>
-              <Sparkles
+              <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full ring-2 ring-primary/35 transition-transform duration-200 group-hover:scale-105 motion-reduce:transform-none sm:h-10 sm:w-10">
+                <img
+                  src={portrait}
+                  alt=""
+                  className="h-full w-full rounded-full object-cover"
+                  width={40}
+                  height={40}
+                />
+                <span aria-hidden className="absolute -bottom-0.5 -right-0.5 flex h-3 w-3">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:hidden" />
+                  <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-card bg-emerald-500" />
+                </span>
+              </span>
+
+              <span className="relative flex min-w-0 flex-col">
+                <span className="flex items-center gap-1.5">
+                  <span className="font-heading text-xs font-bold tracking-tight text-foreground sm:text-sm">
+                    Ask Francis
+                  </span>
+                  <span className="inline-flex items-center gap-0.5 rounded-md border border-primary/30 bg-primary/10 px-1.5 py-0.5 font-pixel text-[9px] uppercase leading-none tracking-wider text-primary">
+                    <Sparkles aria-hidden className="h-2.5 w-2.5" />
+                    AI
+                  </span>
+                </span>
+                <span className="mt-0.5 max-w-[10.5rem] truncate text-[11px] font-medium text-muted-foreground sm:max-w-[12.5rem]">
+                  {routeProject ? `Ask about ${routeProject.title}` : "AI · Ask me anything"}
+                </span>
+              </span>
+
+              <span
                 aria-hidden
-                className="h-3.5 w-3.5 text-primary transition-transform duration-200 group-hover:scale-110 motion-reduce:transform-none"
-              />
+                className="relative ml-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm shadow-primary/30 transition-all duration-200 group-hover:scale-105 group-hover:bg-primary/90 motion-reduce:transform-none sm:h-9 sm:w-9"
+              >
+                <MessageCircle className="h-4 w-4" />
+              </span>
             </span>
           </button>
         </DialogTrigger>
