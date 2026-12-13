@@ -3839,3 +3839,133 @@ html.arcade-mode .arcade-credits-banner {
   }
 }
 
+/* ---- Portfolio Chat RPG Companion Launcher ---- */
+
+@keyframes chat-sprite-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes chat-sprite-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.chat-launcher {
+  --chat-launcher-shadow: color-mix(in oklab, var(--primary) 32%, var(--foreground));
+  border: 2px solid var(--primary);
+  background: var(--card);
+  box-shadow: 4px 4px 0 var(--chat-launcher-shadow);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.dark .chat-launcher {
+  --chat-launcher-shadow: color-mix(in oklab, var(--primary) 52%, #090910);
+}
+
+html.retro .chat-launcher,
+html.arcade-mode .chat-launcher {
+  --chat-launcher-shadow: color-mix(in oklab, var(--primary) 65%, #07070c);
+}
+
+.chat-launcher:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.chat-launcher-tab,
+.chat-launcher-frame {
+  box-shadow: 2px 2px 0 var(--chat-launcher-shadow);
+}
+
+.chat-launcher-action {
+  box-shadow:
+    2px 2px 0 var(--chat-launcher-shadow),
+    inset 1px 1px 0 color-mix(in oklab, var(--primary-foreground) 35%, transparent);
+  transition: background-color 150ms ease;
+}
+
+.chat-launcher-texture {
+  background-image:
+    radial-gradient(color-mix(in oklab, var(--primary) 16%, transparent) 1px, transparent 1px),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 3px,
+      color-mix(in oklab, var(--foreground) 3%, transparent) 3px 4px
+    );
+  background-size:
+    6px 6px,
+    100% 4px;
+}
+
+.chat-launcher-sprite {
+  image-rendering: pixelated;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chat-launcher {
+    transition:
+      transform 120ms steps(2, end),
+      box-shadow 120ms steps(2, end),
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .chat-launcher:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--chat-launcher-shadow);
+  }
+
+  .chat-launcher:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--chat-launcher-shadow);
+  }
+
+  .chat-launcher-sprite {
+    animation: chat-sprite-bob 2.2s steps(2, end) infinite;
+  }
+
+  .chat-launcher:hover .chat-launcher-sprite,
+  .chat-launcher:focus-visible .chat-launcher-sprite {
+    animation: chat-sprite-hop 0.48s steps(2, end) infinite;
+  }
+
+  .chat-launcher-action {
+    transition:
+      transform 120ms steps(2, end),
+      background-color 150ms ease;
+  }
+
+  .chat-launcher:hover .chat-launcher-action,
+  .chat-launcher:focus-visible .chat-launcher-action {
+    transform: translate(-1px, -1px);
+  }
+
+  .chat-launcher:active .chat-launcher-action {
+    transform: translate(1px, 1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-launcher:hover {
+    box-shadow: 6px 6px 0 var(--chat-launcher-shadow);
+  }
+
+  .chat-launcher:active {
+    box-shadow: 2px 2px 0 var(--chat-launcher-shadow);
+  }
+}
+
+

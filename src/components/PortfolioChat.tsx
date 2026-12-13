@@ -31,6 +31,7 @@ import {
   type ChatPrompt,
 } from "@/lib/portfolio-chat";
 import portrait from "@/assets/portrait.jpg";
+import pixelPortrait from "@/assets/pixel-portrait.jpg";
 
 type ReplyMode = "ai" | "portfolio" | "unavailable";
 type ReplyPayload = {
@@ -471,54 +472,110 @@ export function PortfolioChat() {
             type="button"
             aria-label={
               routeProject
-                ? `Chat with Francis's AI assistant about ${routeProject.title}`
-                : "Chat with Francis's AI portfolio assistant"
+                ? `Ask Francis — AI assistant about ${routeProject.title}`
+                : "Ask Francis — AI portfolio assistant"
             }
-            className="group fixed bottom-4 right-4 z-40 rounded-2xl bg-gradient-to-br from-primary/70 via-primary/30 to-primary/60 p-[1px] text-left shadow-xl shadow-primary/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-primary/30 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transform-none motion-reduce:transition-none sm:bottom-5 sm:right-5"
+            className="chat-launcher group fixed bottom-4 right-4 z-40 rounded-none text-left sm:bottom-5 sm:right-5"
           >
             <span
               aria-hidden
-              className="pointer-events-none absolute -inset-1 -z-10 rounded-2xl bg-gradient-to-r from-primary/35 via-primary/15 to-primary/35 opacity-60 blur-md transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none"
-            />
-            <span className="relative flex min-h-12 items-center gap-2.5 overflow-hidden rounded-[15px] bg-card/95 py-2 pl-2.5 pr-2.5 backdrop-blur-xl sm:gap-3 sm:pl-3 sm:pr-3">
+              className="chat-launcher-tab absolute -top-[12px] left-2.5 z-10 inline-flex max-w-[10rem] items-center gap-1 border-2 border-primary bg-primary px-1.5 py-[2px] font-pixel text-[8px] uppercase leading-none tracking-wider text-primary-foreground sm:max-w-[12.5rem] sm:text-[9px]"
+            >
+              <span className="shrink-0 leading-none">▶</span>
+              <span className="truncate">{routeProject ? routeProject.title : "TALK"}</span>
+            </span>
+
+            <span className="relative flex items-center gap-2.5 overflow-hidden bg-card px-2.5 py-2 sm:gap-3 sm:px-3 sm:py-2.5">
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-primary/15 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full motion-reduce:hidden"
+                className="chat-launcher-texture pointer-events-none absolute inset-0 opacity-75"
               />
-              <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full ring-2 ring-primary/35 transition-transform duration-200 group-hover:scale-105 motion-reduce:transform-none sm:h-10 sm:w-10">
-                <img
-                  src={portrait}
-                  alt=""
-                  className="h-full w-full rounded-full object-cover"
-                  width={40}
-                  height={40}
-                />
-                <span aria-hidden className="absolute -bottom-0.5 -right-0.5 flex h-3 w-3">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:hidden" />
-                  <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-card bg-emerald-500" />
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-[3px] border border-primary/20"
+              />
+              <span
+                aria-hidden
+                className="pointer-events-none absolute left-1 top-1 h-1 w-1 bg-primary/70"
+              />
+              <span
+                aria-hidden
+                className="pointer-events-none absolute right-1 top-1 h-1 w-1 bg-primary/70"
+              />
+              <span
+                aria-hidden
+                className="pointer-events-none absolute bottom-1 left-1 h-1 w-1 bg-primary/70"
+              />
+              <span
+                aria-hidden
+                className="pointer-events-none absolute bottom-1 right-1 h-1 w-1 bg-primary/70"
+              />
+
+              <span className="relative shrink-0">
+                <span className="chat-launcher-frame block h-10 w-10 overflow-hidden border-2 border-primary bg-background p-[2px] sm:h-11 sm:w-11">
+                  <img
+                    src={pixelPortrait}
+                    alt=""
+                    width={40}
+                    height={40}
+                    className="chat-launcher-sprite h-full w-full object-cover object-top"
+                  />
+                </span>
+                <span aria-hidden className="absolute -bottom-1 -right-1 z-10 flex h-3 w-3">
+                  <span className="absolute inline-flex h-full w-full animate-ping bg-emerald-400 opacity-75 motion-reduce:hidden" />
+                  <span className="relative inline-flex h-3 w-3 border border-card bg-emerald-500" />
                 </span>
               </span>
 
               <span className="relative flex min-w-0 flex-col">
                 <span className="flex items-center gap-1.5">
-                  <span className="font-heading text-xs font-bold tracking-tight text-foreground sm:text-sm">
+                  <span className="font-sans text-[13px] font-bold leading-none tracking-tight text-foreground sm:text-sm">
                     Ask Francis
                   </span>
-                  <span className="inline-flex items-center gap-0.5 rounded-md border border-primary/30 bg-primary/10 px-1.5 py-0.5 font-pixel text-[9px] uppercase leading-none tracking-wider text-primary">
-                    <Sparkles aria-hidden className="h-2.5 w-2.5" />
+                  <span className="hidden items-center gap-1 border border-primary/40 bg-primary/10 px-1 py-[2px] font-pixel text-[8px] uppercase leading-none tracking-wider text-primary sm:inline-flex">
+                    <span aria-hidden className="h-1 w-1 bg-primary" />
                     AI
                   </span>
                 </span>
-                <span className="mt-0.5 max-w-[10.5rem] truncate text-[11px] font-medium text-muted-foreground sm:max-w-[12.5rem]">
-                  {routeProject ? `Ask about ${routeProject.title}` : "AI · Ask me anything"}
+                <span className="mt-1 flex max-w-[9.5rem] items-center gap-1 font-pixel text-[10px] leading-tight text-muted-foreground sm:max-w-[12.5rem]">
+                  <span aria-hidden className="shrink-0 text-primary">
+                    &gt;
+                  </span>
+                  <span className="truncate">
+                    {routeProject ? `About ${routeProject.title}` : "Ask me anything"}
+                  </span>
+                  <span
+                    aria-hidden
+                    className="pixel-cursor inline-block h-[10px] w-[5px] shrink-0 bg-primary/85"
+                  />
                 </span>
               </span>
 
               <span
                 aria-hidden
-                className="relative ml-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm shadow-primary/30 transition-all duration-200 group-hover:scale-105 group-hover:bg-primary/90 motion-reduce:transform-none sm:h-9 sm:w-9"
+                className="chat-launcher-action relative ml-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center border-2 border-primary bg-primary text-primary-foreground group-hover:bg-primary/90 sm:h-10 sm:w-10"
               >
-                <MessageCircle className="h-4 w-4" />
+                <svg
+                  viewBox="0 0 16 16"
+                  className="h-4 w-4 transition-transform duration-150 group-hover:scale-110 motion-reduce:transform-none motion-reduce:transition-none sm:h-[18px] sm:w-[18px]"
+                  fill="currentColor"
+                  shapeRendering="crispEdges"
+                >
+                  <rect x="3" y="2" width="10" height="1" />
+                  <rect x="2" y="3" width="1" height="1" />
+                  <rect x="13" y="3" width="1" height="1" />
+                  <rect x="1" y="4" width="1" height="6" />
+                  <rect x="14" y="4" width="1" height="6" />
+                  <rect x="2" y="10" width="1" height="3" />
+                  <rect x="3" y="13" width="1" height="1" />
+                  <rect x="4" y="12" width="1" height="1" />
+                  <rect x="5" y="11" width="1" height="1" />
+                  <rect x="6" y="11" width="7" height="1" />
+                  <rect x="13" y="10" width="1" height="1" />
+                  <rect x="4" y="6" width="2" height="2" />
+                  <rect x="7" y="6" width="2" height="2" />
+                  <rect x="10" y="6" width="2" height="2" />
+                </svg>
               </span>
             </span>
           </button>
