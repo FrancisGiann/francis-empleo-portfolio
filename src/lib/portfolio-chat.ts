@@ -273,6 +273,8 @@ export function answerPortfolioQuestion(question: string, currentProjectId?: str
     currentProjectId && getProject(currentProjectId) ? currentProjectId : undefined;
   const currentProject = currentProjectIdSafe ? getProject(currentProjectIdSafe) : undefined;
   const project = mentionedProject ?? currentProject;
+  const nowTopicTerms = ["ai automation", "automation", "youtube shorts", "youtube", "shorts"];
+  const asksNowTopic = hasAny(normalized, nowTopicTerms);
 
   if (
     /^(hi|hello|hey|yo|howdy|sup|whats up|good morning|good afternoon|good evening)( there| francis)?$/.test(
@@ -333,7 +335,8 @@ export function answerPortfolioQuestion(question: string, currentProjectId?: str
       "how do you build",
       "how do you design",
     ]) &&
-    !mentionedProject
+    !mentionedProject &&
+    !asksNowTopic
   ) {
     return {
       id: "",
@@ -638,7 +641,7 @@ export function answerPortfolioQuestion(question: string, currentProjectId?: str
     };
   }
 
-  if (asksAboutAi) {
+  if (asksAboutAi && !asksNowTopic) {
     const aiTools =
       skillGroups.find((group) => group.label === "AI & developer tools")?.skills ?? [];
     return {
@@ -667,6 +670,7 @@ export function answerPortfolioQuestion(question: string, currentProjectId?: str
   }
 
   if (
+    asksNowTopic ||
     hasAny(normalized, [
       "now",
       "currently",
@@ -682,7 +686,7 @@ export function answerPortfolioQuestion(question: string, currentProjectId?: str
     return {
       id: "",
       role: "assistant",
-      text: `Right now I'm focused on two things:\n${nowItems.map((item) => `- ${item.label}: ${item.text}`).join("\n")}`,
+      text: `Right now I'm focused on a few things:\n${nowItems.map((item) => `- ${item.label}: ${item.text}`).join("\n")}`,
       links: [{ label: "See the Now section", href: "/#now" }],
       prompts: generalPrompts,
       retryable: false,

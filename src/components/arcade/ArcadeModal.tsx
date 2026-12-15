@@ -480,7 +480,7 @@ export function ArcadeModal({ poi, onClose, onTeleport }: ArcadeModalProps) {
                     key={item.label}
                     className="rounded-xl border-2 border-[#3c326b] bg-[#1a1436] p-4 hover:border-yellow-400 transition-colors"
                   >
-                    <div className="flex items-center justify-between mb-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                       <span className="font-pixel text-xs font-bold text-yellow-300">
                         QUEST 0{index + 1} // {item.label.toUpperCase()}
                       </span>

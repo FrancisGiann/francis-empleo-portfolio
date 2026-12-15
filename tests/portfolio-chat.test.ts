@@ -223,6 +223,13 @@ describe("portfolio chat server", () => {
     expect(answerPortfolioQuestion("How do you approach building software?").text).toContain(
       "mapping out",
     );
+    expect(answerPortfolioQuestion("What are you working on?").text).toContain("AI & Shorts");
+    expect(answerPortfolioQuestion("Tell me about AI automation").text).toContain(
+      "AI automation workflows",
+    );
+    expect(answerPortfolioQuestion("Are you making YouTube Shorts?").text).toContain(
+      "YouTube Shorts",
+    );
 
     const handle = createPortfolioChatHandler({
       env: { GEMINI_API_KEY: "test-secret" },

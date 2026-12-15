@@ -55,7 +55,7 @@ export function NowSection() {
                 </span>
               </div>
               <span className="font-pixel text-[10px] text-muted-foreground">
-                3 / 3 QUESTS ASSIGNED
+                {nowItems.length} / {nowItems.length} QUESTS ASSIGNED
               </span>
             </div>
 

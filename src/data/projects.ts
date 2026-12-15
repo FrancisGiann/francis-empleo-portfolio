@@ -564,7 +564,11 @@ export const nowItems: { label: string; text: string }[] = [
     text: "Refreshing this site with concise project notes and verified screenshots.",
   },
   {
-    label: "Android",
-    text: "Maintaining an offline budget tracker and developing a cross-format reader.",
+    label: "Building Apps",
+    text: "Maintaining an offline Android budget tracker and developing a cross-format reader.",
+  },
+  {
+    label: "AI & Shorts",
+    text: "Building AI automation workflows and creating YouTube Shorts.",
   },
 ];
