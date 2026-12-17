@@ -7,6 +7,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { playThemeSound } from "@/lib/theme-audio";
+
 type Theme = "light" | "dark";
 
 export interface ThemeToggleOrigin {
@@ -52,6 +54,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       if (!mounted || transitionLockRef.current) return;
 
       const next: Theme = theme === "dark" ? "light" : "dark";
+      void playThemeSound(next);
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const nextOrigin: ThemeToggleOrigin = {
         x:
